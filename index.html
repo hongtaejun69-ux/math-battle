@@ -101,7 +101,7 @@ body.lg #tpills{display:flex}
  #jz{width:42%}#az{width:58%}
  .hint{display:none}
 }
-body.playing .hint{display:none}
+body.playing .hint,body.onlock .hint{display:none}
 #deskExit{display:none;position:absolute;z-index:5;top:10px;right:10px;margin:0;padding:9px 14px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(120deg,#dc2626,#9f1239);color:#fff;font:700 13px system-ui;box-shadow:0 4px 14px rgba(127,29,29,.38);touch-action:manipulation}
 body.desk-playing #deskExit{display:block}
 @media (pointer:coarse){#deskExit{display:none!important}}
@@ -3489,8 +3489,8 @@ function recv(p){N.last=performance.now();
 function rmChk(){if(N.rm&&N.orm&&N.host&&N.opF){N.q++;const w=arCoin(N.myF,N.opF);snd('go',{hf:N.myF,gf:N.opF,w,q:N.q});begin(N.myF,N.opF,0,w)}}
 window.onlRm=()=>{if(N.gone||!CHN)return msg('상대가 나가서 재대결할 수 없어요');N.rm=1;snd('rm',{});msg('상대의 수락을 기다리는 중...');rmChk()};
 // ---- 전장 고정(1000x560): 폰·PC 어떤 화면이든 같은 크기로 보이게 ----
-function relock(){if(!N.lock)return;const z=M.min(1,innerWidth/1000,innerHeight/560);W=M.round(1000*z);H=M.round(560*z);PT=false;HO=0;ZW=z;WW=1000;WH=560;const d=M.min(2,devicePixelRatio||1);cv.width=M.round(W*d);cv.height=M.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';cv.style.position='fixed';cv.style.left=M.round((innerWidth-W)/2)+'px';cv.style.top=M.round((innerHeight-H)/2)+'px';ctx.setTransform(d,0,0,d,0,0)}
-function unlock(){if(!N.lock)return;N.lock=0;cv.style.position=cv.style.left=cv.style.top='';fit()}
+function relock(){if(!N.lock)return;document.body.classList.add('onlock');const z=M.min(innerWidth/1000,innerHeight/560);W=M.round(1000*z);H=M.round(560*z);PT=false;HO=0;ZW=z;WW=1000;WH=560;const d=M.min(2,devicePixelRatio||1);cv.width=M.round(W*d);cv.height=M.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';cv.style.position='fixed';cv.style.left=M.round((innerWidth-W)/2)+'px';cv.style.top=M.round((innerHeight-H)/2)+'px';ctx.setTransform(d,0,0,d,0,0)}
+function unlock(){if(!N.lock)return;N.lock=0;document.body.classList.remove('onlock');cv.style.position=cv.style.left=cv.style.top='';fit()}
 addEventListener('resize',()=>setTimeout(relock,0));addEventListener('orientationchange',()=>setTimeout(relock,300));
 Object.defineProperty(window,'onlOn',{get:()=>!!N.on&&!!N.lock});
 // ---- 엔진 연결 (기존 함수를 감싸기만 함) ----
