@@ -877,11 +877,122 @@ body.touch #aab {
 }
 </style>
   <meta content="#05070f" name="theme-color"/>
- </head>
+ 
+
+
+<style id="bright-math-theme">
+:root {
+  --bg: #fff8fd !important;
+  --fg: #25245b !important;
+  --mut: #62658f !important;
+  --card: #ffffff !important;
+}
+html, body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255, 214, 245, .96), transparent 35%),
+    radial-gradient(ellipse at 88% 18%, rgba(190, 231, 255, .92), transparent 34%),
+    radial-gradient(ellipse at 52% 100%, rgba(255, 235, 176, .78), transparent 42%),
+    linear-gradient(135deg, #fff9f1 0%, #f2f4ff 48%, #fff0f8 100%) fixed !important;
+  color: #25245b !important;
+}
+canvas {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255,255,255,.52), transparent 25%),
+    radial-gradient(circle at 82% 78%, rgba(255,255,255,.40), transparent 28%),
+    linear-gradient(145deg, #e8f8ff 0%, #f2eaff 52%, #fff0f7 100%) !important;
+}
+h1 {
+  background: linear-gradient(90deg, #00a8e8, #7657ef 42%, #ec4da6 76%, #f59e0b) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 3px 8px rgba(123, 92, 220, .18));
+}
+button, .btn, [role="button"] {
+  box-shadow: 0 5px 16px rgba(100, 90, 220, .18);
+}
+button {
+  background-image: linear-gradient(105deg, #39c7f4, #9b7af7 52%, #f17fbd) !important;
+  color: #fff !important;
+}
+.c, .card, .panel, .modal, .box {
+  box-shadow: 0 9px 26px rgba(106, 100, 190, .13);
+}
+#ov {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 224, 244, .76), transparent 36%),
+    radial-gradient(circle at 85% 80%, rgba(214, 240, 255, .78), transparent 40%),
+    rgba(255,255,255,.88) !important;
+  backdrop-filter: blur(9px) saturate(1.2) !important;
+}
+#math-float-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+#math-float-layer .mf {
+  position: absolute;
+  display: block;
+  left: var(--x);
+  top: var(--y);
+  color: var(--mc);
+  font-family: "Cambria Math", "STIX Two Math", FDFont, serif;
+  font-weight: 800;
+  font-size: clamp(25px, 4vw, 58px);
+  line-height: 1;
+  opacity: .30;
+  text-shadow: 0 0 12px rgba(255,255,255,.95), 0 5px 18px color-mix(in srgb, var(--mc) 30%, transparent);
+  animation: mathDrift var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+  transform: rotate(var(--rot));
+  will-change: transform;
+}
+#math-float-layer .mf:nth-child(3n) { font-size: clamp(20px, 3vw, 42px); opacity: .24; }
+#math-float-layer .mf:nth-child(4n) { font-size: clamp(30px, 5vw, 68px); opacity: .20; }
+.mf1  { --x: 7%;  --y: 14%; --mc:#6b68ed; --dur:8s;  --delay:-2s; --rot:-12deg; }
+.mf2  { --x: 24%; --y: 72%; --mc:#ef68ad; --dur:10s; --delay:-5s; --rot:15deg; }
+.mf3  { --x: 42%; --y: 10%; --mc:#08a9cf; --dur:9s;  --delay:-3s; --rot:8deg; }
+.mf4  { --x: 68%; --y: 78%; --mc:#8b67e9; --dur:11s; --delay:-6s; --rot:-18deg; }
+.mf5  { --x: 88%; --y: 22%; --mc:#f09b35; --dur:9s;  --delay:-4s; --rot:12deg; }
+.mf6  { --x: 15%; --y: 48%; --mc:#27b9a5; --dur:12s; --delay:-7s; --rot:20deg; }
+.mf7  { --x: 54%; --y: 58%; --mc:#e66da8; --dur:8s;  --delay:-1s; --rot:-9deg; }
+.mf8  { --x: 78%; --y: 46%; --mc:#4c9ce8; --dur:10s; --delay:-4s; --rot:14deg; }
+.mf9  { --x: 35%; --y: 35%; --mc:#f08a52; --dur:11s; --delay:-8s; --rot:-15deg; }
+.mf10 { --x: 91%; --y: 68%; --mc:#9871e9; --dur:9s;  --delay:-3s; --rot:8deg; }
+.mf11 { --x: 4%;  --y: 84%; --mc:#19aeb4; --dur:12s; --delay:-6s; --rot:-8deg; }
+.mf12 { --x: 59%; --y: 20%; --mc:#ed69a7; --dur:8s;  --delay:-2s; --rot:18deg; }
+.mf13 { --x: 73%; --y: 9%;  --mc:#e7a12d; --dur:10s; --delay:-5s; --rot:-14deg; }
+.mf14 { --x: 47%; --y: 88%; --mc:#5d83e9; --dur:9s;  --delay:-1s; --rot:10deg; }
+.mf15 { --x: 30%; --y: 8%;  --mc:#20b59a; --dur:11s; --delay:-7s; --rot:-20deg; }
+.mf16 { --x: 83%; --y: 88%; --mc:#e66ba0; --dur:8s;  --delay:-4s; --rot:16deg; }
+@keyframes mathDrift {
+  0%   { translate: 0 0; rotate: -7deg; scale: .92; }
+  50%  { translate: 12px -20px; rotate: 5deg; scale: 1.06; }
+  100% { translate: -8px 13px; rotate: 13deg; scale: .98; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #math-float-layer .mf { animation: none !important; }
+}
+</style>
+
+</head>
  <body>
   <div id="wrap">
    <canvas height="560" id="cv" width="900">
    </canvas>
+<div id="math-float-layer" aria-hidden="true">
+  <span class="mf mf1">∑</span><span class="mf mf2">π</span>
+  <span class="mf mf3">∫</span><span class="mf mf4">√</span>
+  <span class="mf mf5">∞</span><span class="mf mf6">Δ</span>
+  <span class="mf mf7">θ</span><span class="mf mf8">λ</span>
+  <span class="mf mf9">x²</span><span class="mf mf10">f(x)</span>
+  <span class="mf mf11">dy/dx</span><span class="mf mf12">α</span>
+  <span class="mf mf13">β</span><span class="mf mf14">≠</span>
+  <span class="mf mf15">∇</span><span class="mf mf16">e</span>
+</div>
+
    <div id="ov">
    </div>
    <div id="bcbox">
@@ -3049,6 +3160,7 @@ function arLine(o, po, r) { const h = lgHost(o, po, r), d = ARN[AWF[h]]; if (!d)
     return ''; return `<div style="font-size:12px;line-height:1.6;margin:4px auto;max-width:560px;color:${d.tc}">${h === S.f ? '🏠 <b>홈 경기</b>' : '✈️ <b>원정 경기</b>'} · ${d.e} <b>${d.n}</b> (${FS[h].n}의 홈)<br>특성 「${d.tn}」: ${d.td}</div>`; }
 let spd = 1, TA = [45, 45];
 const mkChar = (f, x, y, hp, me, tz) => ({ ta: me ? TA[0] : [30, 45, 60][M.random() * 3 | 0], tz: tz === undefined ? (me ? 0 : 1) : tz, dmgT: 0, f, x, y, hp, max: hp, q: 0, e: 0, r: 0, lg: 0, m: 0, gd: 5, me, fl: 0, iv: 0, dv: 0, dvt: 0, ic: 0, sn: 0, sc: 0, ug: 0, rg: 1, a: 1, b: 1, cdm: 1, tm: 0, rt: .5, vx: 0, vy: 0, sd: 1, dz: 1, dzt: 0, hm: 0, fk: 0, fkt: 0, hl: 0, healT: 0, ab: 0, abt: 0, rvd: 0, rvf: 0, fh: 0, fht: 0, kvd: 0, kd: 0, kf: null, vdone: 0, vch: 1, mch: 1, mv: null });
+
 function start(f) { if (f === 'tan')
     tanAsk('내 캐릭터', d => { TA[0] = d; start0(f); });
 else
@@ -5117,7 +5229,7 @@ function home() {
     ov.style.display = 'flex';
     if (S.f && S.tp > 0)
         return train();
-    ov.innerHTML = `<h1>⚔ 수식 대결 ⚔</h1><div class="tagline">EN TARO ADUN</div><p>${S.f ? `🙋 ${S.my} · ${FS[S.f].T(1, 1)} · 🏆 우승 ${S.ti}회` : '모드를 골라주세요'}</p>${typeof dcStrip === 'function' ? dcStrip() : ''}<div><button onclick="modeIntro('menu')">🎮 일반 모드</button><button onclick="modeIntro('allstar')">🌟 올스타전</button><button onclick="asVsMenu()" style="background:linear-gradient(120deg,#7c3aed,#db2777);border-color:#f0abfc">⚔️ 올스타 vs 수식</button><button onclick="modeIntro('goLg')">⚾ 리그 모드</button><button onclick="modeIntro('menu2')">👥 2VS2 모드</button><button onclick="cxMode()">🧪 조합 모드</button><button onclick="gcHome()">🎰 가챠 모드</button><button onclick="modeIntro('onl')">온라인 대전</button><button onclick="modeIntro('asonl')" style="background:linear-gradient(120deg,#0891b2,#7c3aed);border-color:#67e8f9">🌟 올스타 온라인 대전</button></div><div><button onclick="miGd()">📖 수식 도감</button><button onclick="mailOpen()">📬 메일함</button><button onclick="myPage()">📋 마이페이지</button><button onclick="scxPlay()">🎬 시네마틱</button><button onclick="scxAllstarPlay()" style="background:linear-gradient(120deg,#0e7490,#4f46e5);border-color:#67e8f9">🌌 올스타 시네마틱</button><button onclick="scxStory()">📜 서사</button>${lbBtns()}<button onclick="settingsOpen()">⚙️ 설정</button></div><p style="font-size:12px">일반 모드: 수식을 골라 라운드를 이어서 이기는 모드 · 리그 모드: 내 캐릭터로 정규시즌(상대마다 1경기) + 포스트시즌 · 2VS2 모드: 나 + 컴퓨터 아군 vs 컴퓨터 2명<br>🏟️ 전장: 파동계·폭발계·궤도계·직각계·신비계 5개 전장마다 특성이 있어요 · 리그는 홈 수식이 속한 계의 전장에서, 일반·2인·2VS2는 참가 수식의 계 중 무작위로 정해져요</p>`;
+    ov.innerHTML = `<h1>⚔ 수식 대결 ⚔</h1><div class="tagline"></div><p>${S.f ? `🙋 ${S.my} · ${FS[S.f].T(1, 1)} · 🏆 우승 ${S.ti}회` : '모드를 골라주세요'}</p>${typeof dcStrip === 'function' ? dcStrip() : ''}<div><button onclick="modeIntro('menu')">🎮 일반 모드</button><button onclick="modeIntro('allstar')">🌟 올스타전</button><button onclick="asVsMenu()" style="background:linear-gradient(120deg,#7c3aed,#db2777);border-color:#f0abfc">⚔️ 올스타 vs 수식</button><button onclick="modeIntro('goLg')">⚾ 리그 모드</button><button onclick="modeIntro('menu2')">👥 2VS2 모드</button><button onclick="cxMode()">🧪 조합 모드</button><button onclick="gcHome()">🎰 가챠 모드</button><button onclick="modeIntro('onl')">온라인 대전</button><button onclick="modeIntro('asonl')" style="background:linear-gradient(120deg,#0891b2,#7c3aed);border-color:#67e8f9">🌟 올스타 온라인 대전</button></div><div><button onclick="miGd()">📖 수식 도감</button><button onclick="mailOpen()">📬 메일함</button><button onclick="myPage()">📋 마이페이지</button><button onclick="scxPlay()">🎬 시네마틱</button><button onclick="scxAllstarPlay()" style="background:linear-gradient(120deg,#0e7490,#4f46e5);border-color:#67e8f9">🌌 올스타 시네마틱</button><button onclick="scxStory()">📜 서사</button>${lbBtns()}<button onclick="settingsOpen()">⚙️ 설정</button></div><p style="font-size:12px">일반 모드: 수식을 골라 라운드를 이어서 이기는 모드 · 리그 모드: 내 캐릭터로 정규시즌(상대마다 1경기) + 포스트시즌 · 2VS2 모드: 나 + 컴퓨터 아군 vs 컴퓨터 2명<br>🏟️ 전장: 파동계·폭발계·궤도계·직각계·신비계 5개 전장마다 특성이 있어요 · 리그는 홈 수식이 속한 계의 전장에서, 일반·2인·2VS2는 참가 수식의 계 중 무작위로 정해져요</p>`;
 }
 function goLg() { if (S.f)
     leagueHome();
@@ -11333,6 +11445,7 @@ requestAnimationFrame(loop);
         st = 'over';
         ov.style.display = 'flex';
         const win = r === 1, dr = r !== 0 && r !== 1;
+        if (!win && !dr && pl && pl.hp <= 0)
         olRep(win ? 'w' : dr ? 'd' : 'l');
         ov.innerHTML = `<div class="pg"><h1 style="text-align:center">${N.as ? '🌟 ' : ''}${win ? '승리' : dr ? '무승부' : '패배'}</h1><p style="text-align:center">${FS[pl.f].n} vs ${FS[en.f].n}${N.dc ? ' · 상대 연결이 끊겼어요' : ''}</p><p style="text-align:center">내가 가한 피해 ${M.round(pl.dmgT || 0)} · 받은 피해 ${M.round(pl.max - M.max(0, pl.hp))}</p><div style="text-align:center"><button onclick="onlRm()">재대결</button><button onclick="onlLeave()">나가기</button></div><p id="olr" style="text-align:center;font-size:14px"></p><p id="onst" style="text-align:center;font-size:12px"></p></div>`;
     };
@@ -13775,16 +13888,6 @@ requestAnimationFrame(loop);
     // 전투 판정/피해는 건드리지 않고, 실제 E 발동 순간에만 전용 컷신을 덧그립니다.
     let AS_CIN = null;
     window.asOnlReset = function () { AS_CIN = null; AFX = []; }; // 올스타 온라인 대전 시작 시 이전 컷신·연출 잔상 제거
-    const AS_LINES = {
-        fou: '모든 파동이여, 하나로 수렴하라! 9중 합성파!!',
-        emc: 'NUCLEAR LUNCH DETECTED.',
-        sch: '관측을 시작한다… 파동함수 붕괴!!',
-        zet: '일도류…… 임계선 영점베기!!',
-        max: '전하와 자기장이여, 나의 명령에 응답하라! 전자기 초월장!!',
-        nav: '흐름을 거스르는 자는 없다… 무한 와류여, 삼켜라!!',
-        ein: '공간과 시간의 곡률을 다시 쓴다… 시공간 붕괴!!',
-        wav: '모든 진동을 하나로 울려라! 공명 삼중파!!'
-    };
     const asEase = t => { t = cl01(t); return t * t * (3 - 2 * t); };
     function asCinemaStart(k, o) { if (window.ASONL)
         return; AS_CIN = { k, t0: CLK, d: k === 'emc' ? 5.4 : 5.1, who: o }; }
@@ -14178,26 +14281,6 @@ requestAnimationFrame(loop);
             ctx.shadowBlur = 32;
             dot(cx, cy, Math.min(W0, H0) * (.06 + .035 * beat));
             asText('WAVE EQUATION  ·  RESONANCE TRIPLE WAVE', cx, H0 * .18, Math.min(23, W0 * .031), '#f9a8d4');
-        }
-        // 필살기 대사: 마지막 구간에 검은 자막 패널과 함께 등장
-        const speech = AS_LINES[e.k], show = cl01((s - 1.25) / .35), out = cl01((e.d - s) / .3);
-        if (show > 0) {
-            ctx.globalAlpha = show * out;
-            const panelW = W0 * .9, panelH = Math.max(48, Math.min(66, H0 * .12)), px = (W0 - panelW) / 2, py = H0 * .765 - panelH / 2;
-            const panel = ctx.createLinearGradient(px, py, px, py + panelH);
-            panel.addColorStop(0, 'rgba(3,8,22,.96)');
-            panel.addColorStop(1, 'rgba(8,12,30,.88)');
-            ctx.fillStyle = panel;
-            ctx.fillRect(px, py, panelW, panelH);
-            ctx.fillStyle = AC[e.k];
-            ctx.fillRect(px, py, 4, panelH);
-            ctx.strokeStyle = AC[e.k];
-            ctx.globalAlpha = show * out * .85;
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(px, py, panelW, panelH);
-            ctx.globalAlpha = show * out;
-            const fs = Math.min(24, W0 * .036, panelW / (speech.length * .62));
-            asText(speech, cx, py + panelH / 2, Math.max(14, fs), e.k === 'emc' ? '#ffb08a' : AC[e.k]);
         }
         ctx.restore();
     }
@@ -14728,7 +14811,6 @@ requestAnimationFrame(loop);
         FS[k].gdcd = 15;
         SK[k].gd = GAD[k].f;
         NM[k] = ['γ 시공간 경계', 'E=hf 광자 폭풍', '쿨롱 전기장 붕괴', 'ΣF 운동량 충돌', '베르누이 무한 와류', '도플러 공명파', '엔트로피 폭풍', '불확정성 붕괴'][i];
-        AS_LINES[k] = ['좌표와 시간의 경계를 넘어라! 로런츠 변환!!', '빛의 양자여, 스펙트럼을 가르라! 광자 폭풍!!', '두 전하의 운명을 뒤집는다! 쿨롱 방전!!', '힘을 모아 가속하라! 운동량 충돌!!', '압력과 속도가 하나로 흐른다! 베르누이 와류!!', '다가오는 파동의 주파수를 높여라! 도플러 공명!!', '무질서의 폭풍이 모든 것을 휩쓴다! 엔트로피!!', '관측의 순간, 가능성이 붕괴한다! 불확정성!!'][i];
         MK[k] = (o, a, tx, ty) => { const [x, y] = clp_(tx, ty); afx({ k: ['zeta', 'wave', 'nuke', 'wave', 'psi', 'wave', 'nuke', 'psi'][i], x, y, c, R: 180, d: 2.5 }); };
         const old = SK[k].e;
         SK[k].e = function () { const r = old.apply(this, arguments); if (!NOFX && on()) {
