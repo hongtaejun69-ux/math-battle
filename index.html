@@ -14320,6 +14320,14 @@ window.home = function () { window.ASVS = 0; window.ASON = 0; return asVsHome.ap
 html, body, body *, button, input, select, textarea, option {
   font-family: FDFont, system-ui, sans-serif !important;
 }
+
+/* 홈 모드 버튼 색상 통일: 기존 올스타 전용 남색 버튼도 현재 밝은 그라데이션으로 표시 */
+#ov.home-bright .home-modes > button,
+#ov.home-bright .home-modes > button[style*="background"] {
+  background: linear-gradient(115deg,#35bce9 0%,#8c75ef 52%,#ec78b8 100%) !important;
+  border: 2px solid rgba(255,255,255,.95) !important;
+  color: #fff !important;
+}
 </style><script id="bright-home-detect">
 (() => {
  const ov = document.getElementById('ov');
