@@ -111,16 +111,28 @@ button {
 }
 .hint {
  position: absolute;
+ z-index: 8;
  left: 50%;
- top: 34px;
+ top: 54px;
  transform: translateX(-50%);
- width: max-content;
- max-width: calc(100% - 24px);
+ width: min(1100px, calc(100% - 32px));
+ max-width: calc(100% - 32px);
+ box-sizing: border-box;
+ padding: 6px 12px;
+ border: 1px solid rgba(148,163,184,.22);
+ border-radius: 12px;
+ background: rgba(255,255,255,.72);
+ box-shadow: 0 4px 16px rgba(71,85,105,.08);
  text-align: center;
  font-size: 11px;
- color: var(--mut);
- opacity: .75;
+ line-height: 1.5;
+ color: #475569;
+ opacity: .94;
  pointer-events: none;
+ backdrop-filter: blur(7px);
+}
+@media(max-width:650px) {
+ .hint { top: 48px; width: calc(100% - 22px); padding: 5px 8px; font-size: 9px; line-height: 1.4; }
 }
 #ov::before {
  content: "";
@@ -329,6 +341,29 @@ button:disabled,.st button:disabled {
  color: var(--psi);
  text-shadow: 0 0 10px rgba(79,216,255,.7);
 }
+
+/* ===== 첫 실행 수식 로딩 연출 ===== */
+#formulaBoot{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f4f7ff 48%,#e8f5ff 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;color:#26324a;font-family:inherit}
+#formulaBoot.boot-hide{opacity:0;visibility:hidden;pointer-events:none}
+#formulaBoot:before,#formulaBoot:after{content:"";position:absolute;width:42vw;height:42vw;border-radius:50%;filter:blur(55px);opacity:.22;animation:bootAura 5s ease-in-out infinite alternate}
+#formulaBoot:before{background:#78d9f5;left:-15vw;top:-18vw}#formulaBoot:after{background:#d99af4;right:-15vw;bottom:-20vw;animation-delay:-2s}
+.boot-core{position:relative;z-index:2;width:min(88vw,520px);text-align:center}
+.boot-stage{height:220px;display:grid;place-items:center;position:relative}
+.boot-symbol{font-size:clamp(104px,22vw,164px);font-weight:800;line-height:1;color:#7663d9;text-shadow:0 8px 30px #8c7bea55;opacity:0;transform:scale(.25) rotate(-35deg);position:absolute;animation:bootSymbol 5.2s ease-in-out infinite}
+.boot-symbol:nth-child(2){color:#21a9d5;animation-delay:1.04s}.boot-symbol:nth-child(3){color:#df78b6;animation-delay:2.08s}.boot-symbol:nth-child(4){color:#8a72db;animation-delay:3.12s}.boot-symbol:nth-child(5){color:#24b9a9;animation-delay:4.16s}
+.boot-particles{position:absolute;inset:0;pointer-events:none}
+.boot-particles i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#55c8e9;box-shadow:0 0 13px #59c9f4;opacity:0;animation:bootParticle 1.65s ease-in-out infinite}
+.boot-particles i:nth-child(3n){background:#c17be8;box-shadow:0 0 13px #c17be8}.boot-particles i:nth-child(3n+1){background:#f09bc5;box-shadow:0 0 13px #f09bc5}
+.boot-title{font-size:clamp(21px,5vw,29px);font-weight:900;letter-spacing:.08em;margin:4px 0 12px;background:linear-gradient(90deg,#26acd7,#8265dc,#e17db8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.boot-message{font-size:clamp(14px,3.5vw,17px);font-weight:700;color:#52617c;min-height:28px;animation:bootWords 5.2s steps(1,end) infinite}
+.boot-sub{font-size:11px;letter-spacing:.22em;color:#9aa8bd;margin-top:16px}
+.boot-progress{width:min(230px,65vw);height:5px;border-radius:8px;background:#dfe8f5;margin:17px auto 0;overflow:hidden}.boot-progress span{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#32c1e5,#8871e8,#ee86bb);animation:bootLoad 5.1s linear forwards}
+@keyframes bootSymbol{0%,5%{opacity:0;transform:scale(.2) rotate(-35deg);filter:blur(9px)}12%,20%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}25%{opacity:1;transform:scale(1.12)}32%,38%{opacity:0;transform:scale(1.9) rotate(24deg);filter:blur(12px)}}
+@keyframes bootParticle{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:.9}58%{opacity:1;transform:translate(var(--px),var(--py)) scale(1.25)}76%{opacity:0;transform:translate(calc(var(--px)*1.7),calc(var(--py)*1.7)) scale(0)}100%{opacity:0}}
+@keyframes bootWords{0%,19%{content:"수식을 불러일으키고 있습니다…"}20%,39%{content:"과학식이 깨어납니다…"}40%,59%{content:"수학의 힘을 모으는 중…"}60%,79%{content:"전투 시스템을 준비합니다…"}80%,100%{content:"최종 점검 중…"}}
+@keyframes bootLoad{0%{width:0}100%{width:100%}}@keyframes bootAura{to{transform:translate(10vw,7vh) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){#formulaBoot *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </style><style>table {
  border-collapse: collapse;
  margin: 6px auto;
@@ -1104,7 +1139,39 @@ button {
  background: #e2e8f0 !important;
  color: #64748b !important;
 }
-</style></head><body><div id="wrap"><canvas height="560" id="cv" width="900"></canvas><div id="math-float-layer" aria-hidden="true"><span class="mf mf1">∑</span><span class="mf mf2">π</span><span class="mf mf3">∫</span><span class="mf mf4">√</span><span class="mf mf5">∞</span><span class="mf mf6">Δ</span><span class="mf mf7">θ</span><span class="mf mf8">λ</span><span class="mf mf9">x²</span><span class="mf mf10">f(x)</span><span class="mf mf11">dy/dx</span><span class="mf mf12">α</span><span class="mf mf13">β</span><span class="mf mf14">≠</span><span class="mf mf15">∇</span><span class="mf mf16">e</span></div><div id="ov"></div><div id="bcbox"><div id="bch">
+</style>
+<script>
+/* 수식 표시 정리: 곱하기 1은 수식 표기에서 생략 */
+window.prettyFormula = function (formula) {
+  let s = String(formula), prev;
+  do {
+    prev = s;
+    // 계수 1 생략: y=1·sin(x) → y=sin(x), E=1·m·c² → E=m·c²
+    s = s.replace(/(^|[=([{+\-−,;]|\s)1\s*[·⋅×*]\s*/g, '$1');
+    // 변수 앞 1 생략: n·1x → n·x, 1x → x
+    s = s.replace(/(^|[^0-9.A-Za-zθ])1(?=[xtθ](?![A-Za-z]))/g, '$1');
+    // 단일 변수 괄호 생략: e^(x) → e^x, 1/(x) → 1/x, √(x) → √x, (x)! → x!, (x)² → x²
+    s = s.replace(/(^|[^A-Za-zθ])\(([xtθ])\)/g, '$1$2');
+  } while (s !== prev);
+  return s;
+};
+</script>
+</head><body><div id="formulaBoot" role="status" aria-live="polite"><div class="boot-core"><div class="boot-stage"><div class="boot-particles" aria-hidden="true"><i style="--px:72px;--py:0px;animation-delay:0.0s"></i><i style="--px:85px;--py:18px;animation-delay:0.06s"></i><i style="--px:93px;--py:41px;animation-delay:0.11s"></i><i style="--px:95px;--py:69px;animation-delay:0.17s"></i><i style="--px:48px;--py:54px;animation-delay:0.22s"></i><i style="--px:44px;--py:75px;animation-delay:0.28s"></i><i style="--px:32px;--py:97px;animation-delay:0.33s"></i><i style="--px:12px;--py:116px;animation-delay:0.39s"></i><i style="--px:-8px;--py:72px;animation-delay:0.44s"></i><i style="--px:-27px;--py:83px;animation-delay:0.49s"></i><i style="--px:-51px;--py:88px;animation-delay:0.0s"></i><i style="--px:-78px;--py:87px;animation-delay:0.06s"></i><i style="--px:-58px;--py:42px;animation-delay:0.11s"></i><i style="--px:-79px;--py:35px;animation-delay:0.17s"></i><i style="--px:-100px;--py:21px;animation-delay:0.22s"></i><i style="--px:-117px;--py:0px;animation-delay:0.28s"></i><i style="--px:-70px;--py:-15px;animation-delay:0.33s"></i><i style="--px:-79px;--py:-35px;animation-delay:0.39s"></i><i style="--px:-83px;--py:-60px;animation-delay:0.44s"></i><i style="--px:-78px;--py:-87px;animation-delay:0.49s"></i><i style="--px:-36px;--py:-62px;animation-delay:0.0s"></i><i style="--px:-27px;--py:-83px;animation-delay:0.06s"></i><i style="--px:-11px;--py:-101px;animation-delay:0.11s"></i><i style="--px:12px;--py:-116px;animation-delay:0.17s"></i><i style="--px:22px;--py:-68px;animation-delay:0.22s"></i><i style="--px:44px;--py:-75px;animation-delay:0.28s"></i><i style="--px:68px;--py:-76px;animation-delay:0.33s"></i><i style="--px:95px;--py:-69px;animation-delay:0.39s"></i><i style="--px:66px;--py:-29px;animation-delay:0.44s"></i><i style="--px:85px;--py:-18px;animation-delay:0.49s"></i></div><span class="boot-symbol">π</span><span class="boot-symbol">∑</span><span class="boot-symbol">∫</span><span class="boot-symbol">√</span><span class="boot-symbol">∞</span></div><div class="boot-title">수식 대결</div><div class="boot-message" id="bootMessage">수식을 불러일으키고 있습니다…</div><div class="boot-sub">FORMULA DUEL · INITIALIZING</div><div class="boot-progress"><span></span></div></div></div>
+<script>
+// 첫 페이지 진입 때만 재생되는 인트로 로딩 화면
+(function(){
+ const boot=document.getElementById('formulaBoot');
+ if(!boot)return;
+ const msg=document.getElementById('bootMessage');
+ const lines=['수식을 불러일으키고 있습니다…','과학식이 깨어납니다…','수학의 힘을 모으는 중…','전투 시스템을 준비합니다…','최종 점검 중…'];
+ let n=0; const timer=setInterval(()=>{n++;if(msg)msg.textContent=lines[Math.min(n,lines.length-1)];if(n>=4)clearInterval(timer)},1000);
+ const finish=()=>{boot.classList.add('boot-hide');setTimeout(()=>boot.remove(),750)};
+ window.addEventListener('load',()=>setTimeout(finish,5200),{once:true});
+ // load 이벤트가 이미 지나간 경우에도 안전하게 종료
+ if(document.readyState==='complete')setTimeout(finish,5200);
+})();
+</script>
+<div id="wrap"><canvas height="560" id="cv" width="900"></canvas><div id="math-float-layer" aria-hidden="true"><span class="mf mf1">∑</span><span class="mf mf2">π</span><span class="mf mf3">∫</span><span class="mf mf4">√</span><span class="mf mf5">∞</span><span class="mf mf6">Δ</span><span class="mf mf7">θ</span><span class="mf mf8">λ</span><span class="mf mf9">x²</span><span class="mf mf10">f(x)</span><span class="mf mf11">dy/dx</span><span class="mf mf12">α</span><span class="mf mf13">β</span><span class="mf mf14">≠</span><span class="mf mf15">∇</span><span class="mf mf16">e</span></div><div id="ov"></div><div id="bcbox"><div id="bch">
  🔴 LIVE · 중계
  </div><div id="bcl"></div></div><div id="tc"><div id="jz"></div><div id="az"></div><div id="jb"><i></i></div><div class="tb" id="tbQ"><b>
  Q
@@ -1146,41 +1213,43 @@ const TAU = Math.PI * 2, M = Math, n1 = x => +x.toFixed(1);
 // 📅 매일 도전 규칙 보정치: 매일 도전 진행 중(dcAct)에만 적용되고, 그 외 모드에서는 항상 1(중립)이에요. dm 피해 · cd 쿨다운 · ug 궁 충전 · sp 이동 · psP/psE 내/적 탄속 · noE 궁 봉인 · ehp 적 체력 · pa 내 위력 · hm 유도
 const DCX = { on: 0, run: -1, dm: 1, cd: 1, ug: 1, sp: 1, psP: 1, psE: 1, noE: 0, ehp: 1, pa: 1, hm: 0 };
 const dcAct = () => !!DCX.on && DCX.run === RUN0 && !LG && !T2, dcM = k => dcAct() ? DCX[k] : 1, dcPs = p => DCX.on && dcAct() ? (p.owner === pl ? DCX.psP : DCX.psE) : 1;
+const fmtMul = (v, expr) => Number(v) === 1 ? expr : `${v}·${expr}`;
+const fmtX = (v, x = 'x') => Number(v) === 1 ? x : `${v}${x}`;
 const FS = {
- sin: { s: 'sin', c: '#0ea5e9', n: '사인파', pt: 'Q 진동형(파동) · E 진동형(겹 이중나선)', mn: '파동 미사일', T: (a, b) => `y=${a}·sin(${b}x)`, d: 'Q 파동탄 / E 겹 이중나선', qcd: .26, ecd: 3.2, st: ['cir', 'der', 'ell'] },
- sq: { s: 'x²', c: '#f59e0b', n: '포물선', pt: 'Q 투척형 · E 탄막형(포물선 7연 + 초점탄)', mn: '아치 미사일', T: (a, b) => `y=${a}(${b}x)²`, d: 'Q 포물선 포격 / E x² 초점 탄막 / R 호신 방패', qcd: 1.2, ecd: 5, rcd: 6, st: ['log', 'inv'] },
- exp: { s: 'eˣ', c: '#ef4444', n: '지수', pt: 'Q 일반형(가속) · E 일반형(증식구 3개)', mn: '가속 미사일', T: (a, b) => `y=${a}·e^(${b}x)`, d: 'Q 가속탄 / E 거대 증식구 3개', qcd: .7, ecd: 5, st: ['inv', 'abs'] },
- abs: { s: '|x|', c: '#22c55e', n: '절댓값', pt: 'Q 진동형(지그재그) · E 반사형(벽 튕김 거대구)', mn: '지그재그 미사일', T: (a, b) => `y=${a}|${b}x|`, d: 'Q 지그재그탄 / E 벽 반사 거대구 / R 절댓값 벽', rcd: 7, qcd: .45, ecd: 3, st: ['sq', 'cir'] },
- cir: { s: '원', c: '#a855f7', n: '원', pt: 'Q 공전형 · E 충격파형', mn: '나선 미사일', T: (a, b) => `x²+y²=${a}r², ω=${b}`, d: 'Q 공전구 / E 충격파 / R 원형 방벽', rcd: 6.5, qcd: 2.6, ecd: 3.7, st: ['int', 'abs', 'tan'] },
- log: { s: 'ln', c: '#14b8a6', n: '로그', pt: 'Q 투척형 · E 일반형(거대 나선구)', mn: '감속 미사일', T: (a, b) => `y=${a}·ln(${b}x)`, d: 'Q 감속 폭탄 / E 로그 소용돌이 / R 로그 압축', qcd: .78, ecd: 4.2, rcd: 6.5, st: ['sg', 'int'] },
- inv: { s: '1/x', c: '#ec4899', n: '반비례', pt: 'Q 일반형(쌍) · E 회피형(순간이동 + 잔상탄)', mn: '쌍곡선 미사일', T: (a, b) => `y=${a}/(${b}x)`, d: 'Q 쌍곡선 쌍탄 / E 점근선 순간이동', qcd: .6, ecd: 3.5, st: ['sin', 'log', 'tan'] },
- der: { s: 'd/dx', c: '#ca8a04', n: '미분', pt: 'Q 일반형(고속) · E 일반형(연사)', mn: '접선 미사일', T: (a, b) => `${a}·d/dx(x^${b})`, d: 'Q 접선탄 / E 변화율 연사', qcd: .8, ecd: 8, st: ['sq'] },
- int: { s: '∫', c: '#6366f1', n: '적분', pt: 'Q 일반형(성장) · E 장판형', mn: '누적 미사일(범위 성장)', T: (a, b) => `${a}·∫x^${b}dx`, d: 'Q 누적탄(멀리 갈수록 강함) / E 면적 장판 / R 적분 방패', rcd: 7, qcd: .7, ecd: 5, st: ['sg', 'sin'] },
- sg: { s: 'Σ', c: '#475569', n: '급수', pt: 'Q 일반형(누적 연발) · E 탄막형(부분합 6줄 탄막)', mn: '부분합 미사일', T: (a, b) => `${a}·Σ k^${b}`, d: 'Q 누적탄(쏠 때마다 1→5발, 살짝 유도) / E 부분합 순차 탄막(살짝 추적)', qcd: .8, ecd: 5, st: ['exp', 'der'] },
- tan: { s: 'tan', c: '#84cc16', n: '탄젠트', pt: 'Q 직각형(90° 꺾임) · E 직각형(삼각 포위)', mn: '점근선 미사일', T: (a, b) => `y=${a}·tan(${b}x)`, d: 'Q 직각 꺾임탄 / E 삼각 포위탄 (시작 전 30°·45°·60° 선택)', qcd: .75, ecd: 5, st: ['sq', 'der', 'ell'] },
+ sin: { s: 'sin', c: '#0ea5e9', n: '사인파', pt: 'Q 진동형(파동) · E 진동형(겹 이중나선)', mn: '파동 미사일', T: (a, b) => `y=${fmtMul(a, `sin(${fmtX(b)} )`.replace(' )', ')'))}`, d: 'Q 파동탄 / E 겹 이중나선', qcd: .26, ecd: 3.2, st: ['cir', 'der', 'ell'] },
+ sq: { s: 'x²', c: '#f59e0b', n: '포물선', pt: 'Q 투척형 · E 탄막형(포물선 7연 + 초점탄)', mn: '아치 미사일', T: (a, b) => `y=${fmtMul(a, Number(b) === 1 ? 'x²' : `(${b}x)²`)}`, d: 'Q 포물선 포격 / E x² 초점 탄막 / R 호신 방패', qcd: 1.2, ecd: 5, rcd: 6, st: ['log', 'inv'] },
+ exp: { s: 'eˣ', c: '#ef4444', n: '지수', pt: 'Q 일반형(가속) · E 일반형(증식구 3개)', mn: '가속 미사일', T: (a, b) => `y=${fmtMul(a, `e^(${fmtX(b)})`)}`, d: 'Q 가속탄 / E 거대 증식구 3개', qcd: .7, ecd: 5, st: ['inv', 'abs'] },
+ abs: { s: '|x|', c: '#22c55e', n: '절댓값', pt: 'Q 진동형(지그재그) · E 반사형(벽 튕김 거대구)', mn: '지그재그 미사일', T: (a, b) => `y=${fmtMul(a, `|${fmtX(b)}|`)}`, d: 'Q 지그재그탄 / E 벽 반사 거대구 / R 절댓값 벽', rcd: 7, qcd: .45, ecd: 3, st: ['sq', 'cir'] },
+ cir: { s: '원', c: '#a855f7', n: '원', pt: 'Q 공전형 · E 충격파형', mn: '나선 미사일', T: (a, b) => `x²+y²=${Number(a) === 1 ? 'r²' : `${a}r²`}, ω=${b}`, d: 'Q 공전구 / E 충격파 / R 원형 방벽', rcd: 6.5, qcd: 2.6, ecd: 3.7, st: ['int', 'abs', 'tan'] },
+ log: { s: 'ln', c: '#14b8a6', n: '로그', pt: 'Q 투척형 · E 일반형(거대 나선구)', mn: '감속 미사일', T: (a, b) => `y=${fmtMul(a, `ln(${fmtX(b)})`)}`, d: 'Q 감속 폭탄 / E 로그 소용돌이 / R 로그 압축', qcd: .78, ecd: 4.2, rcd: 6.5, st: ['sg', 'int'] },
+ inv: { s: '1/x', c: '#ec4899', n: '반비례', pt: 'Q 일반형(쌍) · E 회피형(순간이동 + 잔상탄)', mn: '쌍곡선 미사일', T: (a, b) => `y=${a}/(${fmtX(b)})`, d: 'Q 쌍곡선 쌍탄 / E 점근선 순간이동', qcd: .6, ecd: 3.5, st: ['sin', 'log', 'tan'] },
+ der: { s: 'd/dx', c: '#ca8a04', n: '미분', pt: 'Q 일반형(고속) · E 일반형(연사)', mn: '접선 미사일', T: (a, b) => `${fmtMul(a, `d/dx(x${Number(b) === 1 ? '' : `^${b}`})`)}`, d: 'Q 접선탄 / E 변화율 연사', qcd: .8, ecd: 8, st: ['sq'] },
+ int: { s: '∫', c: '#6366f1', n: '적분', pt: 'Q 일반형(성장) · E 장판형', mn: '누적 미사일(범위 성장)', T: (a, b) => `${fmtMul(a, `∫x${Number(b) === 1 ? '' : `^${b}`}dx`)}`, d: 'Q 누적탄(멀리 갈수록 강함) / E 면적 장판 / R 적분 방패', rcd: 7, qcd: .7, ecd: 5, st: ['sg', 'sin'] },
+ sg: { s: 'Σ', c: '#475569', n: '급수', pt: 'Q 일반형(누적 연발) · E 탄막형(부분합 6줄 탄막)', mn: '부분합 미사일', T: (a, b) => `${fmtMul(a, `Σ k${Number(b) === 1 ? '' : `^${b}`}`)}`, d: 'Q 누적탄(쏠 때마다 1→5발, 살짝 유도) / E 부분합 순차 탄막(살짝 추적)', qcd: .8, ecd: 5, st: ['exp', 'der'] },
+ tan: { s: 'tan', c: '#84cc16', n: '탄젠트', pt: 'Q 직각형(90° 꺾임) · E 직각형(삼각 포위)', mn: '점근선 미사일', T: (a, b) => `y=${fmtMul(a, `tan(${fmtX(b)})`)}`, d: 'Q 직각 꺾임탄 / E 삼각 포위탄 (시작 전 30°·45°·60° 선택)', qcd: .75, ecd: 5, st: ['sq', 'der', 'ell'] },
  ell: { s: '타원', c: '#c026d3', n: '타원', pt: 'Q 투척형(곡선 쌍탄) · E 공전형(타원 궤도)', mn: '초점 미사일', T: (a, b) => `x²/${a}²+y²/${b}²=1`, d: 'Q 타원 곡사 쌍탄 / E 타원 궤도구 / R 타원 방패', rcd: 6.5, qcd: .9, ecd: 5.5, st: ['abs', 'exp'] }
 };
 Object.assign(FS, {
- cos: { s: 'cos', c: '#0891b2', n: '코사인', pt: 'Q 회귀형(부메랑) · E 회귀형(5중 부메랑)', mn: '회귀 미사일', T: (a, b) => `y=${a}·cos(${b}x)`, d: 'Q 부메랑 / E 5중 부메랑', qcd: .36, ecd: 5, st: ['int', 'tan'] },
- cub: { s: 'x³', c: '#9a3412', n: '삼차함수', pt: 'Q 변곡형(S자 가로지르기) · E 탄막형(S자 교차 7줄)', mn: '변곡 미사일', T: (a, b) => `y=${a}(${b}x)³`, d: 'Q S자 변곡탄 / E S자 교차 탄막 / R 삼차 방패', rcd: 8, qcd: .75, ecd: 5, st: ['exp', 'ell'] },
- flo: { s: '⌊x⌋', c: '#2563eb', n: '바닥함수', pt: 'Q 계단형(칸 단위 점프) · E 충격파형(계단 고리)', mn: '계단 미사일', T: (a, b) => `y=${a}·⌊${b}x⌋`, d: 'Q 계단 점프탄 / E 계단 충격파', qcd: .7, ecd: 5, st: ['sin', 'cir', 'nor'] },
- nor: { s: 'N(σ)', c: '#be123c', n: '정규분포', pt: 'Q 산탄형(가우시안 분산) · E 탄막형(종 모양 부채꼴 + 산탄)', mn: '확률 미사일', T: (a, b) => `y=${a}·e^(−(${b}x)²)`, d: 'Q 정규분포 산탄 / E 종 모양 탄막', qcd: .6, ecd: 4.5, st: ['abs', 'der', 'fac'] },
- img: { s: 'i', c: '#7e22ce', n: '허수', pt: 'Q 위상형(깜빡임) · E 위상형(잔상 도약)', mn: '허수 미사일', T: (a, b) => `z=${a}·e^(i·${b}x)`, d: 'Q 허수탄 / E 위상 도약 잔상', qcd: .38, ecd: 4, st: ['sq', 'log', 'ros'] },
- ros: { s: 'rθ', c: '#fb7185', n: '장미곡선', pt: 'Q 꽃잎형(왕복 호) · E 꽃잎형(5장 개화)', mn: '꽃잎 미사일', T: (a, b) => `r=${a}·sin(${b}θ)`, d: 'Q 꽃잎탄 / E 5장 개화', qcd: .7, ecd: 5, st: ['inv', 'cos', 'fac'] },
- fac: { s: 'n!', c: '#15803d', n: '팩토리얼', pt: 'Q 계승형(1!→4! 연속 적중) · E 계승형(4! 충전)', mn: '계승 미사일', T: (a, b) => `y=${a}·(${b}x)!`, d: 'Q 계승탄(n번째 적중 ×n!) / E 4! 즉시 충전 + 유도탄', qcd: .4, ecd: 5.5, st: ['cub', 'img', 'lim'] },
- lim: { s: 'lim', c: '#1f2937', n: '극한', pt: 'Q 수렴형(가속 접근) · E 충격파형(수렴 링)', mn: '수렴 미사일', T: (a, b) => `${a}·lim x→${b}`, d: 'Q 수렴 가속탄 / E 수렴 포위링', qcd: .72, ecd: 4.5, st: ['sin', 'flo', 'cos'] },
- rt: { s: '√x', c: '#b45309', n: '제곱근', pt: 'Q 일반형(감속) · E 돌진형(도약 충격파)', mn: '감속 미사일', T: (a, b) => `y=${a}·√(${b}x)`, d: 'Q 급발진 감속탄 / E 제곱근 도약 충격파', qcd: .55, ecd: 4.5, st: ['inv', 'exp'] },
- hyp: { s: 'sinh', c: '#57534e', n: '쌍곡사인', pt: 'Q 일반형(급가속) · E 일반형(거대탄 + 쌍곡선 날개)', mn: '가속 미사일', T: (a, b) => `y=${a}·sinh(${b}x)`, d: 'Q 급가속탄 / E 쌍곡 거대 가속탄', qcd: .7, ecd: 5, st: ['sq', 'log'] },
+ cos: { s: 'cos', c: '#0891b2', n: '코사인', pt: 'Q 회귀형(부메랑) · E 회귀형(5중 부메랑)', mn: '회귀 미사일', T: (a, b) => `y=${fmtMul(a, `cos(${fmtX(b)})`)}`, d: 'Q 부메랑 / E 5중 부메랑', qcd: .36, ecd: 5, st: ['int', 'tan'] },
+ cub: { s: 'x³', c: '#9a3412', n: '삼차함수', pt: 'Q 변곡형(S자 가로지르기) · E 탄막형(S자 교차 7줄)', mn: '변곡 미사일', T: (a, b) => `y=${fmtMul(a, Number(b) === 1 ? 'x³' : `(${b}x)³`)}`, d: 'Q S자 변곡탄 / E S자 교차 탄막 / R 삼차 방패', rcd: 8, qcd: .75, ecd: 5, st: ['exp', 'ell'] },
+ flo: { s: '⌊x⌋', c: '#2563eb', n: '바닥함수', pt: 'Q 계단형(칸 단위 점프) · E 충격파형(계단 고리)', mn: '계단 미사일', T: (a, b) => `y=${fmtMul(a, `⌊${fmtX(b)}⌋`)}`, d: 'Q 계단 점프탄 / E 계단 충격파', qcd: .7, ecd: 5, st: ['sin', 'cir', 'nor'] },
+ nor: { s: 'N(σ)', c: '#be123c', n: '정규분포', pt: 'Q 산탄형(가우시안 분산) · E 탄막형(종 모양 부채꼴 + 산탄)', mn: '확률 미사일', T: (a, b) => `y=${fmtMul(a, `e^(−(${fmtX(b)})²)`)}`, d: 'Q 정규분포 산탄 / E 종 모양 탄막', qcd: .6, ecd: 4.5, st: ['abs', 'der', 'fac'] },
+ img: { s: 'i', c: '#7e22ce', n: '허수', pt: 'Q 위상형(깜빡임) · E 위상형(잔상 도약)', mn: '허수 미사일', T: (a, b) => `z=${fmtMul(a, `e^(i·${fmtX(b)})`)}`, d: 'Q 허수탄 / E 위상 도약 잔상', qcd: .38, ecd: 4, st: ['sq', 'log', 'ros'] },
+ ros: { s: 'rθ', c: '#fb7185', n: '장미곡선', pt: 'Q 꽃잎형(왕복 호) · E 꽃잎형(5장 개화)', mn: '꽃잎 미사일', T: (a, b) => `r=${fmtMul(a, `sin(${fmtX(b, 'θ')})`)}`, d: 'Q 꽃잎탄 / E 5장 개화', qcd: .7, ecd: 5, st: ['inv', 'cos', 'fac'] },
+ fac: { s: 'n!', c: '#15803d', n: '팩토리얼', pt: 'Q 계승형(1!→4! 연속 적중) · E 계승형(4! 충전)', mn: '계승 미사일', T: (a, b) => `y=${fmtMul(a, `(${fmtX(b)})!`)}`, d: 'Q 계승탄(n번째 적중 ×n!) / E 4! 즉시 충전 + 유도탄', qcd: .4, ecd: 5.5, st: ['cub', 'img', 'lim'] },
+ lim: { s: 'lim', c: '#1f2937', n: '극한', pt: 'Q 수렴형(가속 접근) · E 충격파형(수렴 링)', mn: '수렴 미사일', T: (a, b) => `${fmtMul(a, `lim x→${b}`)}`, d: 'Q 수렴 가속탄 / E 수렴 포위링', qcd: .72, ecd: 4.5, st: ['sin', 'flo', 'cos'] },
+ rt: { s: '√x', c: '#b45309', n: '제곱근', pt: 'Q 일반형(감속) · E 돌진형(도약 충격파)', mn: '감속 미사일', T: (a, b) => `y=${fmtMul(a, `√(${fmtX(b)})`)}`, d: 'Q 급발진 감속탄 / E 제곱근 도약 충격파', qcd: .55, ecd: 4.5, st: ['inv', 'exp'] },
+ hyp: { s: 'sinh', c: '#57534e', n: '쌍곡사인', pt: 'Q 일반형(급가속) · E 일반형(거대탄 + 쌍곡선 날개)', mn: '가속 미사일', T: (a, b) => `y=${fmtMul(a, `sinh(${fmtX(b)})`)}`, d: 'Q 급가속탄 / E 쌍곡 거대 가속탄', qcd: .7, ecd: 5, st: ['sq', 'log'] },
  vec: { s: '→', c: '#0f766e', n: '벡터', pt: 'Q 일반형(평행 쌍) · E 돌진형(돌진 베기)', mn: '방향 미사일', T: (a, b) => `v=(${a}, ${b})`, d: 'Q 평행 쌍탄 / E 돌진 베기', qcd: .47, ecd: 4, st: ['sin', 'abs'] },
- mod: { s: 'mod', c: '#9a3412', n: '나머지', pt: 'Q 진동형(톱니파) · E 충격파형(순환 3중 파동)', mn: '톱니 미사일', T: (a, b) => `y=${a}·(x mod ${b})`, d: 'Q 톱니파탄 / E 순환 3중 파동', qcd: .5, ecd: 5, st: ['cir', 'img'] },
- cyc: { s: 'cyc', c: '#ea580c', n: '사이클로이드', pt: 'Q 진동형(바퀴 바깥점의 고리 궤적) · E 관통 공전형(굴러가는 바퀴)', mn: '바퀴 미사일', T: (a, b) => `y=${a}(1−cos ${b}t)`, d: 'Q 고리 사이클로이드탄 / E 굴러가는 바퀴', qcd: .66, ecd: 5.5, st: ['sin', 'nor'] },
- fib: { s: 'φ', c: '#eab308', n: '피보나치', pt: 'Q 일반형(황금비 시차 3연) · E 탄막형(해바라기 8연)', mn: '황금비 3연 격추탄', T: (a, b) => `Fₙ=${a}·φⁿ/√5`, d: 'Q 황금비 3연탄 / E 해바라기 탄막', qcd: .66, ecd: 5, st: ['exp', 'rt'] },
- dlt: { s: 'δ', c: '#4338ca', n: '디랙 델타', pt: 'Q 일반형(초고속 저격) · E 빔형(델타 빔 8연사)', mn: '임펄스 미사일', T: (a, b) => `${a}·δ(x−${b})`, d: 'Q 델타 저격 / E 델타 빔 연사', qcd: 1, ecd: 5, st: ['hyp', 'int'] },
+ mod: { s: 'mod', c: '#9a3412', n: '나머지', pt: 'Q 진동형(톱니파) · E 충격파형(순환 3중 파동)', mn: '톱니 미사일', T: (a, b) => `y=${fmtMul(a, `(x mod ${b})`)}`, d: 'Q 톱니파탄 / E 순환 3중 파동', qcd: .5, ecd: 5, st: ['cir', 'img'] },
+ cyc: { s: 'cyc', c: '#ea580c', n: '사이클로이드', pt: 'Q 진동형(바퀴 바깥점의 고리 궤적) · E 관통 공전형(굴러가는 바퀴)', mn: '바퀴 미사일', T: (a, b) => `y=${fmtMul(a, `1−cos ${fmtX(b, 't')}`)}`, d: 'Q 고리 사이클로이드탄 / E 굴러가는 바퀴', qcd: .66, ecd: 5.5, st: ['sin', 'nor'] },
+ fib: { s: 'φ', c: '#eab308', n: '피보나치', pt: 'Q 일반형(황금비 시차 3연) · E 탄막형(해바라기 8연)', mn: '황금비 3연 격추탄', T: (a, b) => `Fₙ=${fmtMul(a, `φⁿ/√5`)}`, d: 'Q 황금비 3연탄 / E 해바라기 탄막', qcd: .66, ecd: 5, st: ['exp', 'rt'] },
+ dlt: { s: 'δ', c: '#4338ca', n: '디랙 델타', pt: 'Q 일반형(초고속 저격) · E 빔형(델타 빔 8연사)', mn: '임펄스 미사일', T: (a, b) => `${fmtMul(a, `δ(x−${b})`)}`, d: 'Q 델타 저격 / E 델타 빔 연사', qcd: 1, ecd: 5, st: ['hyp', 'int'] },
  mtx: { s: 'A', c: '#06b6d4', n: '행렬', pt: 'Q 진동형(직각 꺾임) · E 탄막형(3×3 격자 행진)', mn: '직각 미사일', T: (a, b) => `A=[${a} 0; 0 ${b}]`, d: 'Q 직각 꺾임탄 / E 3×3 행렬 탄막', qcd: .6, ecd: 5.5, st: ['der', 'lim'] },
  eul: { s: 'e', c: '#f97316', n: '오일러 항등식', pt: 'Q 변칙형(e·i·π·1·0 다섯 상수 순환) · E 연계형(다섯 상수 연속)', mn: '오일러 미사일', T: (a, b) => `e^{iπ}+1=0`, d: 'Q e·i·π·1·0 상수별 탄 순환 / E 다섯 상수 연계', qcd: .54, ecd: 6.4, st: ['cir', 'fac'] },
  set: { s: '∪', c: '#a855f7', n: '집합', pt: 'Q 변칙형(∪·∩·∅·Aᶜ 4종 순환) · E 연계형(4종 연속)', mn: '벤다이어그램 미사일', T: (a, b) => `|A∪B|=|A|+|B|−|A∩B|`, d: 'Q 합집합·교집합·공집합·여집합 순환 / E 전체집합 4연계', qcd: .68, ecd: 6.4, st: ['eul', 'hyp'] },
  omg: { s: 'ω', c: '#14b8a6', n: '오메가 방정식', pt: 'Q 진동형(120° 간격 삼각 회전탄) · E 탄막형(삼중 풍차)', mn: '삼방 미사일', T: (a, b) => `x³=${a} → ω=(−1±√3i)/2`, d: 'Q 삼각 회전탄 / E 삼중 풍차', qcd: .17, ecd: 5, st: ['mod', 'cub'] },
- pyt: { s: 'c²', c: '#34d399', n: '피타고라스 정리', pt: 'Q 일반형(3·4·5 삼각 수렴탄) · E 증명형(3²+4²=5² 정사각형 합체 돌진)', mn: '삼사오 미사일', T: (a, b) => `${a}²+${b}²=c²`, d: 'Q 3·4·5 수렴탄(빠른 평타) / E 정사각형 증명 (9+16=25 합체 돌진)', qcd: .37, ecd: 5.5, st: ['abs', 'dlt'] }});
+ pyt: { s: 'c²', c: '#34d399', n: '피타고라스 정리', pt: 'Q 일반형(3·4·5 삼각 수렴탄) · E 증명형(3²+4²=5² 정사각형 합체 돌진)', mn: '삼사오 미사일', T: (a, b) => `${Number(a) === 1 ? 'a' : a}²+${Number(b) === 1 ? 'b' : b}²=c²`, d: 'Q 3·4·5 수렴탄(빠른 평타) / E 정사각형 증명 (9+16=25 합체 돌진)', qcd: .37, ecd: 5.5, st: ['abs', 'dlt'] }});
 const FACM = [1, 2, 6, 24];
 const FK = () => Object.keys(FS).filter(k => !!FS[k].as === !!window.ASON); // 올스타전과 일반 수식 목록을 구분 // 팩토리얼: 연속 적중 스택별 위력 배수
 const mult = (a, t) => a === 'zet' && t === 'emc' ? 1.05 : a === 'emc' && t === 'zet' ? .95 : FS[a].st.includes(t) ? 1.3 : FS[t].st.includes(a) ? .77 : 1;
@@ -1425,7 +1494,7 @@ function shieldHit() {
  });
 }
 // ===== 🎬 궁 vs 방패 컷신: 궁이 방패에 닿으면 경기를 멈추고 근접 시점 연출 → 일정 확률로 관통 / 방어 =====
-let CIN = null, CINR = null, VAR = null;
+let CIN = null, CINR = null, VAR = null; // VAR review system disabled
 const cinRnd = (i, sd) => { const x = M.sin(i * 127.1 + sd * 311.7) * 43758.5453; return x - M.floor(x); };
 function cinStart(p, s) {
  const o = p.owner, d = s.owner, ch = M.max(.2, M.min(.7, .45 + ((o.a || 1) - (d.a || 1)) * .15)); // 관통 확률: 기본 45% (공격력 차이에 따라 20~70%)
@@ -1831,99 +1900,7 @@ function varRec() {
 }
 const VR = 200; // 챌린지 가능 거리(px)
 function varVal(wrong, real) { return wrong ? +(1.5 + M.random() * 6.5).toFixed(1) : +M.max(.5, real > 0 ? real : 2 + M.random() * 8).toFixed(1); } // 판독 화면에 보여줄 간격/겹침(px)
-function varTrig() {
- if (VAR || !pl || (T2 && (T2.pv || T2.nv)) || !REC.length)
- return false;
- for (const v of CH()) {
- if (v === pl && v.hp <= 0 && !v.vdone && v.kvd && v.vch > 0 && v.kd > VR) {
- v.vdone = 1;
- v.vfar = M.round(v.kd);
- fx.push({ x: v.x, y: v.y - 46, t: 2, txt: '📏 너무 먼 거리라 챌린지 불가', c: '#f59e0b', r: 0 });
- bcVar({ v, kd: v.kd }, 'far');
- }
- const dead = v.hp <= 0;
- let k, dmg = 0, from = null;
- if (dead) {
- v.hv = 0;
- if (v.vdone || !v.kvd || v.vch <= 0 || !(v.kd <= VR))
- continue;
- v.vdone = 1;
- k = v.kd;
- }
- else {
- if (!v.hv)
- continue;
- v.hv = 0;
- dmg = v.hdm || 0;
- from = v.hf;
- k = v.hd;
- v.hdm = 0;
- if (v.vch <= 0 || !(k <= VR) || v.vcd > 0 || dmg < v.max * .12 || (v.vn || 0) >= 2)
- continue;
- v.vcd = v === pl ? 15 : 8;
- v.vn = (v.vn || 0) + 1;
- } // 잔피해는 판독 대상 아님(최대 체력의 12% 이상만) · 요청 후 15초 쉬기 · 경기당 최대 2번 // 체력이 남은 피격도 판독 대상 (판독 후 잠시 쉬는 시간)
- const dif = T2 ? T2.d : round, pr = dead ? M.min(.97, .75 + .04 * dif + (k < 60 ? .15 : 0)) : M.min(.45, .1 + 2.5 * dmg / v.max + (k < 60 ? .1 : 0));
- if (v !== pl && M.random() >= pr)
- continue; // 🤖 AI는 난이도·거리·피해량에 따라 챌린지를 알아서 판단
- if (XPL.some(x => x.age === 0))
- varRec();
- const fr = REC[REC.length - 1], vi = CH().indexOf(v), me = fr.c[vi];
- let kp = null, bd = 1e9;
- if (me)
- for (const p of fr.p) {
- if (p[4] === v.tz)
- continue;
- const d = M.hypot(p[0] - me[0], p[1] - me[1]) - p[2];
- if (d < bd) {
- bd = d;
- kp = p;
- }
- }
- VAR = { ph: v === pl ? 'ask' : 'rev', t: 0, win: dead ? 8 : 6, wrong: M.random() < (k < 60 ? .8 : k < 130 ? .7 : k < 250 ? .6 : k < 500 ? .5 : .4), kd: k, kp, v, vi, soft: !dead, dmg, from };
- VAR.val = varVal(VAR.wrong, v.hov);
- if (v === pl)
- varUI(1);
- varSnd('alert');
- bcVar(VAR, 'start');
- return true;
- }
- for (const v of CH()) {
- const m = v.mv;
- if (!m)
- continue;
- v.mv = null; // 🎯 아슬하게 빗나간 내 공격도 판독 대상 (방어·공격 챌린지는 합쳐서 경기당 1회)
- if (v.hp <= 0 || v.mch <= 0 || m.g.hp <= 0 || !(m.kd <= VR) || v.vcd > 0 || !(m.gap < 8) || (v.vn || 0) >= 2)
- continue;
- v.vcd = v === pl ? 20 : 10;
- v.vn = (v.vn || 0) + 1; // 정말 아슬하게 빗나간 경우(8px 미만)만 · 20초 쉬기 · 경기당 최대 2번
- const dif = T2 ? T2.d : round;
- if (v !== pl && M.random() >= M.min(.6, .2 + .03 * dif + (m.gap < 6 ? .15 : 0)))
- continue;
- if (XPL.some(x => x.age === 0))
- varRec();
- const fr = REC[REC.length - 1], vi = CH().indexOf(v), ti = CH().indexOf(m.g), tc = fr.c[ti];
- let kp = null, bd = 1e9;
- if (tc)
- for (const p of fr.p) {
- if (p[4] !== v.tz)
- continue;
- const d = M.hypot(p[0] - tc[0], p[1] - tc[1]) - p[2];
- if (d < bd) {
- bd = d;
- kp = p;
- }
- }
- VAR = { ph: v === pl ? 'ask' : 'rev', t: 0, win: 6, wrong: M.random() < (m.gap < 6 ? .8 : m.gap < 10 ? .65 : .5), kd: m.kd, kp, v, vi, soft: 0, dmg: m.dmg, from: null, miss: 1, gap: m.gap, tgc: m.g, cv: ti };
- VAR.val = varVal(VAR.wrong, m.gap);
- if (v === pl)
- varUI(1);
- varSnd('alert');
- bcVar(VAR, 'start');
- return true;
- }
- return false;
-}
+function varTrig() { return false; }
 let VARP = null;
 function varUI(on) {
  if (!VARP) {
@@ -3755,10 +3732,26 @@ function update(dt) {
 }
 function upgrade() {
  st = 'up';
+ ov.classList.add('upgrade-screen');
  ov.style.display = 'flex';
- ov.innerHTML = `<h1>🎉 승리!</h1><p>강화를 하나 고르세요 · ${FS[pl.f].T(n1(pl.a), n1(pl.b))}</p><div><button onclick="up('a')">a ↑ 위력 +20%<br><small>현재 ×${pl.a.toFixed(2)}</small></button><button onclick="up('b')">b ↑ 파동 진폭·탄속·비행 거리 +20%<br><small>현재 ×${(pl._roundMotion || 1).toFixed(2)}</small></button><button onclick="up('c')">쿨다운 −12%</button><button onclick="up('h')">최대 체력 +20</button><button onclick="up('s')" ${spd >= 1.49 ? 'disabled' : ''}>👟 이동속도 +10%<br><small>현재 ×${spd.toFixed(2)} (최대 ×1.50)</small></button><button onclick="up('g')" ${(pl.hm || 0) >= 10 ? 'disabled' : ''}>🎯 탄환 유도 +8%<br><small>현재 +${M.round((pl.hm || 0) * HM_W * 100)}% (최대 +40%)</small></button></div>`;
+ ov.innerHTML = `<div class="upgrade-wrap">
+   <div class="upgrade-kicker">ROUND CLEAR · FORMULA DUEL</div>
+   <h1>🏆 승리!</h1>
+   <p class="upgrade-sub">다음 라운드를 위한 업그레이드를 선택하세요</p>
+   <div class="upgrade-equation"><span>현재 사용 중인 수식</span><b>${FS[pl.f].T(n1(pl.a), n1(pl.b))}</b></div>
+   <div class="upgrade-grid">
+    <button class="upgrade-card power" onclick="up('a')"><span class="upgrade-icon">⚡</span><b>위력 강화</b><strong>공격력 +20%</strong><small>현재 배율 ×${pl.a.toFixed(2)}</small></button>
+    <button class="upgrade-card wave" onclick="up('b')"><span class="upgrade-icon">〰️</span><b>파동 강화</b><strong>진폭 · 탄속 · 비행 거리 +20%</strong><small>현재 배율 ×${(pl._roundMotion || 1).toFixed(2)}</small></button>
+    <button class="upgrade-card cooldown" onclick="up('c')"><span class="upgrade-icon">⏱️</span><b>쿨다운 감소</b><strong>재사용 대기시간 −12%</strong><small>스킬을 더 빠르게 사용</small></button>
+    <button class="upgrade-card health" onclick="up('h')"><span class="upgrade-icon">💚</span><b>체력 증강</b><strong>최대 체력 +20</strong><small>체력도 모두 회복</small></button>
+    <button class="upgrade-card speed" onclick="up('s')" ${spd >= 1.49 ? 'disabled' : ''}><span class="upgrade-icon">👟</span><b>기동력 강화</b><strong>이동 속도 +10%</strong><small>현재 ×${spd.toFixed(2)} · 최대 ×1.50</small></button>
+    <button class="upgrade-card homing" onclick="up('g')" ${(pl.hm || 0) >= 10 ? 'disabled' : ''}><span class="upgrade-icon">🎯</span><b>유도 성능 강화</b><strong>탄환 유도 +8%</strong><small>현재 +${M.round((pl.hm || 0) * HM_W * 100)}% · 최대 +40%</small></button>
+   </div>
+   <div class="upgrade-footer">✦ 강화 하나를 선택하면 다음 전투가 시작됩니다 ✦</div>
+  </div>`;
 }
 function up(k) {
+ ov.classList.remove('upgrade-screen');
  if (k === 'a')
  pl.a *= 1.2;
  if (k === 'b')
@@ -3821,7 +3814,7 @@ if(typeof window!=='undefined') {
 async function lbRpc(fn, body) { const r = await fetch(LB_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', apikey: LB_KEY.trim() }, /^eyJ/.test(LB_KEY.trim()) ? { Authorization: 'Bearer ' + LB_KEY.trim() } : {}), body: JSON.stringify(body) }), j = await r.json().catch(() => null); if (!r.ok)
  throw new Error((j && j.message) || 'HTTP ' + r.status); if (j && j.err)
  throw new Error(j.err); return j; }
-const lbErr = e => { const m = String(e && e.message || e); return m.includes('not admin') ? '관리자 권한이 없어요.' : m.includes('cannot delete admin') ? '관리자 계정은 삭제할 수 없어요.' : m.includes('wrong password') ? '비밀번호가 맞지 않아요.' : m.includes('locked') ? '비밀번호를 여러 번 틀려서 5분간 잠겼어요.' : m.includes('no account') ? '없는 닉네임이에요. 회원가입을 먼저 해 주세요.' : m.includes('nick taken') ? '이미 사용 중인 닉네임이에요.' : m.includes('bad nick') ? '닉네임은 2~12자로 입력해 주세요.' : m.includes('bad pw') ? '비밀번호는 4~30자로 입력해 주세요.' : m.includes('suspended') ? '🚫 영구 제재된 계정입니다. 관리자에게 문의해 주세요.' : m.includes('bad session') ? '로그인이 만료됐어요. 다시 로그인해 주세요.' : m.includes('slow down') ? '조금 있다가 다시 시도해 주세요.' : m.includes('too fast') ? '비정상적인 기록이라 등록되지 않았어요.' : m.includes('bad text') ? '소원은 2~300자로 입력해 주세요.' : m.includes('busy') || m.includes('try again') ? '지금 사람이 많아요. 잠시 후 다시 시도해 주세요.' : '랭킹 서버에 연결하지 못했어요. (' + m.slice(0, 120) + ')'; };
+const lbErr = e => { const m = String(e && e.message || e); return m.includes('not admin') ? '관리자 권한이 없어요.' : m.includes('cannot delete admin') ? '관리자 계정은 삭제할 수 없어요.' : m.includes('wrong password') ? '비밀번호가 맞지 않아요.' : m.includes('locked') ? '비밀번호를 여러 번 틀려서 5분간 잠겼어요.' : m.includes('no account') ? '없는 닉네임이에요. 회원가입을 먼저 해 주세요.' : m.includes('nick taken') ? '이미 사용 중인 닉네임이에요.' : m.includes('bad nick') ? '닉네임은 2~12자로 입력해 주세요.' : m.includes('bad pw') ? '비밀번호는 4~30자로 입력해 주세요.' : m.includes('password reset required') ? '계정 복구가 필요해요. 관리자에게 재설정 코드를 요청해 주세요.' : m.includes('suspended') ? '🚫 영구 제재된 계정입니다. 관리자에게 문의해 주세요.' : m.includes('bad session') ? '로그인이 만료됐어요. 다시 로그인해 주세요.' : m.includes('slow down') ? '조금 있다가 다시 시도해 주세요.' : m.includes('too fast') ? '비정상적인 기록이라 등록되지 않았어요.' : m.includes('bad text') ? '소원은 2~300자로 입력해 주세요.' : m.includes('busy') || m.includes('try again') ? '지금 사람이 많아요. 잠시 후 다시 시도해 주세요.' : '랭킹 서버에 연결하지 못했어요. (' + m.slice(0, 120) + ')'; };
 // 홈 화면 버튼 (로그인 상태에 따라 바뀜)
 function lbBtns() { if (!LB_URL)
  return ''; return (lbIn() ? `<button onclick="lbAcct()">👤 ${LBX(lbGet('fd_nick'))}</button>${String(lbGet('fd_nick') || '').trim().toLowerCase() === 'ghdxowns' ? `<button onclick="lbAdmin('d','')">🏢 중앙 통제실</button>` : ''}` : `<button onclick="lbAuthUI('in')">🔑 로그인</button><button onclick="lbAuthUI('up')">📝 회원가입</button>`) + '<button onclick="miLb()">🏆 랭킹</button><button onclick="lbWish()">💌 소원함</button>'; }
@@ -3830,7 +3823,23 @@ function lbAuthUI(mode, fromOver, err) {
  const up = mode === 'up', is = 'font-size:15px;padding:7px;border-radius:8px;border:2px solid #c7d2fe;margin:3px;width:190px';
  st = 'menu';
  ov.style.display = 'flex';
- ov.innerHTML = `<div class="pg"><h1 style="text-align:center">${up ? '📝 회원가입' : '🔑 로그인'}</h1>${fromOver && LBR && !LBR.sent ? `<p class="fx" style="text-align:center">방금 기록(<b>${LBR.score.toLocaleString()}점</b>)은 ${up ? '가입' : '로그인'}하면 바로 랭킹에 등록돼요.</p>` : ''}<div class="pn" style="text-align:center"><div id="lbAE" style="color:#dc2626;font-size:13px;min-height:18px">${err ? LBX(err) : ''}</div><input id="lbNk" maxlength=12 placeholder="닉네임 (2~12자)" value="${LBX(lbVal('lbNk') || '')}" style="${is}"><br><input id="lbPw" type="password" maxlength=30 placeholder="비밀번호 (4~30자)" style="${is}"><br>${up ? `<input id="lbPw2" type="password" maxlength=30 placeholder="비밀번호 확인" style="${is}"><br><span class="fx" style="font-size:12px">다른 곳에서 쓰는 비밀번호는 피해주세요.<br>비밀번호를 잊으면 직접 복구할 수 없어요.</span><br>` : ''}<button onclick="lbAuthGo('${mode}',${fromOver ? 1 : 0})">${up ? '가입하기' : '로그인'}</button><button onclick="lbAuthUI('${up ? 'in' : 'up'}',${fromOver ? 1 : 0})">${up ? '이미 계정이 있어요' : '계정이 없어요'}</button></div><div style="text-align:center"><button onclick="home()">🏠 홈</button></div></div>`;
+ ov.innerHTML = `<div class="pg"><h1 style="text-align:center">${up ? '📝 회원가입' : '🔑 로그인'}</h1>${fromOver && LBR && !LBR.sent ? `<p class="fx" style="text-align:center">방금 기록(<b>${LBR.score.toLocaleString()}점</b>)은 ${up ? '가입' : '로그인'}하면 바로 랭킹에 등록돼요.</p>` : ''}<div class="pn" style="text-align:center"><div id="lbAE" style="color:#dc2626;font-size:13px;min-height:18px">${err ? LBX(err) : ''}</div><input id="lbNk" maxlength=12 placeholder="닉네임 (2~12자)" value="${LBX(lbVal('lbNk') || '')}" style="${is}"><br><input id="lbPw" type="password" maxlength=30 placeholder="비밀번호 (4~30자)" style="${is}"><br>${up ? `<input id="lbPw2" type="password" maxlength=30 placeholder="비밀번호 확인" style="${is}"><br><span class="fx" style="font-size:12px">다른 곳에서 쓰는 비밀번호는 피해주세요.<br>비밀번호를 잊으면 직접 복구할 수 없어요.</span><br>` : ''}<button onclick="lbAuthGo('${mode}',${fromOver ? 1 : 0})">${up ? '가입하기' : '로그인'}</button><button onclick="lbAuthUI('${up ? 'in' : 'up'}',${fromOver ? 1 : 0})">${up ? '이미 계정이 있어요' : '계정이 없어요'}</button>${!up ? '<br><button onclick="lbResetUI()">비밀번호 재설정 코드가 있어요</button>' : ''}</div><div style="text-align:center"><button onclick="home()">🏠 홈</button></div></div>`;
+}
+function lbResetUI(msg='') {
+ st='menu'; ov.style.display='flex';
+ const is='font-size:15px;padding:7px;border-radius:8px;border:2px solid #c7d2fe;margin:3px;width:230px';
+ ov.innerHTML=`<div class="pg"><h1 style="text-align:center">🔐 비밀번호 재설정</h1><p class="fx" style="text-align:center">관리자에게 받은 30분 유효 코드를 입력하세요.</p><div class="pn" style="text-align:center"><div id="fdResetMsg" style="color:#dc2626;min-height:20px">${LBX(msg)}</div><input id="fdResetNick" maxlength="12" placeholder="계정 닉네임" style="${is}"><br><input id="fdResetCode" maxlength="48" placeholder="일회용 재설정 코드" style="${is}"><br><input id="fdResetPw" type="password" maxlength="30" placeholder="새 비밀번호 (4~30자)" style="${is}"><br><input id="fdResetPw2" type="password" maxlength="30" placeholder="새 비밀번호 확인" style="${is}"><br><button onclick="lbResetGo()">새 비밀번호 저장</button><button onclick="lbAuthUI('in')">로그인으로 돌아가기</button></div><div style="text-align:center"><button onclick="home()">🏠 홈</button></div></div>`;
+}
+async function lbResetGo() {
+ const nick=lbVal('fdResetNick').trim(), code=lbVal('fdResetCode').trim().toLowerCase(), pw=lbVal('fdResetPw'), pw2=lbVal('fdResetPw2'), msg=lbEl('fdResetMsg');
+ const say=t=>{if(msg)msg.textContent=t;};
+ if(nick.length<2||nick.length>12)return say('닉네임을 확인해 주세요.');
+ if(!/^[0-9a-f]{48}$/.test(code))return say('재설정 코드 형식을 확인해 주세요.');
+ if(pw.length<4||pw.length>30)return say('새 비밀번호는 4~30자로 입력해 주세요.');
+ if(pw!==pw2)return say('비밀번호 확인이 일치하지 않아요.');
+ say('저장 중…');
+ try { const r=await lbRpc('reset_password_with_code',{p_nick:nick,p_code:code,p_new_pw:pw}); if(r&&r.err)throw new Error(r.err); lbResetUI('비밀번호를 변경했어요. 새 비밀번호로 로그인해 주세요.'); }
+ catch(e){say(String(e&&e.message||'재설정에 실패했어요.').includes('invalid or expired')?'코드가 잘못됐거나 만료됐어요. 관리자에게 새 코드를 요청해 주세요.':lbErr(e));}
 }
 async function lbAuthGo(mode, fromOver) {
  const nk = lbVal('lbNk').replace(/[\u0000-\u001f<>&"']/g, '').trim().slice(0, 12), pw = lbVal('lbPw'), e = lbEl('lbAE');
@@ -4042,8 +4051,34 @@ async function lbAdminDetail(id) {
  const r=await lbRpc('admin_get_player_detail',{p_token:lbGet('fd_tok'),p_player:id});
  if(sq!==ADM.sq||!body())return;
  const p=r.player||{}, ss=r.score_summary||{}, ratings=r.ratings||[], progress=r.title_progress||{}, titles=r.unlocked_titles||[], scores=r.recent_scores||[], matches=r.recent_matches||[], presence=r.presence||null;
- body().innerHTML=`<h2>계정 상세 · ${admEsc(p.nick)}</h2><div class="pn"><div class="st"><span>가입일</span><b>${admEsc(lbDate(p.created_at))}</b></div><div class="st"><span>관리자</span><b>${p.is_admin?'예':'아니오'}</b></div><div class="st"><span>최고 점수 / 기록 수</span><b>${Number(ss.best||0).toLocaleString()}점 / ${Number(ss.runs||0)}회</b></div><div class="st"><span>평균 점수</span><b>${Number(ss.average||0).toLocaleString()}점</b></div><div class="st"><span>장착 칭호</span><b>${admEsc(p.equipped_title||'없음')}</b></div><div class="st"><span>최근 접속</span><b>${presence?admEsc(lbDate(presence.last_seen))+' · '+admEsc(presence.context):'기록 없음'}</b></div></div><div class="pn"><h3>🏅 온라인 레이팅</h3>${ratings.length?ratings.map(x=>`<div class="st"><span>${x.mode==='as'?'올스타전':'일반전'}</span><b>${Number(x.rating)}점 · ${Number(x.wins)}승 ${Number(x.losses)}패 ${Number(x.draws)}무</b></div>`).join(''):'온라인 경기 기록 없음'}</div><div class="pn"><h3>🎖️ 칭호 진행도</h3><div class="fx">${Number(progress.wins||0)}승 · ${Number(progress.losses||0)}패 · ${Number(progress.draws||0)}무 · 총 ${Number(progress.matches||0)}경기</div><p>해금 칭호: ${titles.length?titles.map(admEsc).join(', '):'없음'}</p></div><div class="pn"><h3>📋 최근 점수 기록</h3>${scores.length?scores.map(x=>`<div class="st"><span>${admEsc(x.f)} · ${admEsc(lbDate(x.created_at))}</span><b>${Number(x.score).toLocaleString()}점</b></div>`).join(''):'기록 없음'}</div><div class="pn"><h3>⚔️ 최근 온라인 경기</h3>${matches.length?matches.map(x=>`<div class="st"><span>${admEsc(x.mode)} · ${admEsc(x.f1)} / ${admEsc(x.f2)} · ${admEsc(lbDate(x.created_at))}</span><b>${admEsc(x.r1)}</b></div>`).join(''):'기록 없음'}</div><div class="pn"><h3>🔐 관리자 권한</h3>${p.is_admin?'<button onclick="lbAdminRole(\''+id+'\',true)">관리자 권한 해제</button>':'<button onclick="lbAdminRole(\''+id+'\',false)">관리자 권한 부여</button>'}</div><div style="text-align:center"><button onclick="lbAdmin('p')">↩ 계정 목록</button></div>`;
+ body().innerHTML=`<h2>계정 상세 · ${admEsc(p.nick)}</h2><div class="pn"><div class="st"><span>가입일</span><b>${admEsc(lbDate(p.created_at))}</b></div><div class="st"><span>관리자</span><b>${p.is_admin?'예':'아니오'}</b></div><div class="st"><span>최고 점수 / 기록 수</span><b>${Number(ss.best||0).toLocaleString()}점 / ${Number(ss.runs||0)}회</b></div><div class="st"><span>평균 점수</span><b>${Number(ss.average||0).toLocaleString()}점</b></div><div class="st"><span>장착 칭호</span><b>${admEsc(p.equipped_title||'없음')}</b></div><div class="st"><span>최근 접속</span><b>${presence?admEsc(lbDate(presence.last_seen))+' · '+admEsc(presence.context):'기록 없음'}</b></div></div><div class="pn"><h3>🏅 온라인 레이팅</h3>${ratings.length?ratings.map(x=>`<div class="st"><span>${x.mode==='as'?'올스타전':'일반전'}</span><b>${Number(x.rating)}점 · ${Number(x.wins)}승 ${Number(x.losses)}패 ${Number(x.draws)}무</b></div>`).join(''):'온라인 경기 기록 없음'}</div><div class="pn"><h3>🎖️ 칭호 진행도</h3><div class="fx">${Number(progress.wins||0)}승 · ${Number(progress.losses||0)}패 · ${Number(progress.draws||0)}무 · 총 ${Number(progress.matches||0)}경기</div><p>해금 칭호: ${titles.length?titles.map(admEsc).join(', '):'없음'}</p></div><div class="pn"><h3>📋 최근 점수 기록</h3>${scores.length?scores.map(x=>`<div class="st"><span>${admEsc(x.f)} · ${admEsc(lbDate(x.created_at))}</span><b>${Number(x.score).toLocaleString()}점</b></div>`).join(''):'기록 없음'}</div><div class="pn"><h3>⚔️ 최근 온라인 경기</h3>${matches.length?matches.map(x=>`<div class="st"><span>${admEsc(x.mode)} · ${admEsc(x.f1)} / ${admEsc(x.f2)} · ${admEsc(lbDate(x.created_at))}</span><b>${admEsc(x.r1)}</b></div>`).join(''):'기록 없음'}</div><div class="pn"><h3>🔐 관리자 권한</h3>${p.is_admin?'<button onclick="lbAdminRole(\''+id+'\',true)">관리자 권한 해제</button>':'<button onclick="lbAdminRole(\''+id+'\',false)">관리자 권한 부여</button><button onclick="lbAdminReset(\''+id+'\',\''+admEsc(p.nick)+'\')">🔑 재설정 코드 발급</button>'}</div><div style="text-align:center"><button onclick="lbAdmin('p')">↩ 계정 목록</button></div>`;
  } catch(e){if(body()&&sq===ADM.sq)body().textContent=lbErr(e);}
+}
+function lbShowResetCode(nick,code,expiresAt) {
+ const prev=document.getElementById('fdResetCodeModal'); if(prev)prev.remove();
+ const modal=document.createElement('div'); modal.id='fdResetCodeModal';
+ modal.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
+ modal.innerHTML=`<div style="width:min(520px,100%);background:#fff;color:#172554;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0008;text-align:center"><h2 style="margin:0 0 8px">🔑 재설정 코드 발급 완료</h2><p style="margin:6px 0">사용자: <b>${admEsc(nick)}</b></p><p style="margin:6px 0 16px;color:#64748b">만료: ${admEsc(new Date(expiresAt).toLocaleString())} · 한 번만 사용 가능</p><input id="fdResetCodeValue" readonly value="${admEsc(code)}" onclick="this.select()" style="box-sizing:border-box;width:100%;font:700 18px monospace;letter-spacing:1px;padding:14px 10px;border:2px solid #c7d2fe;border-radius:10px;text-align:center;user-select:all"><div style="margin:14px 0"><button onclick="lbCopyResetCode()" style="font-size:17px;padding:12px 22px">📋 코드 복사</button><button onclick="document.getElementById('fdResetCodeModal').remove()" style="font-size:17px;padding:12px 22px;margin-left:8px">닫기</button></div><div id="fdResetCopyStatus" style="min-height:20px;color:#15803d;font-size:14px"></div><p style="font-size:13px;color:#64748b">코드는 사용자에게 비공개로 전달하세요. 복사에 실패하면 코드를 눌러 선택한 뒤 직접 복사할 수 있습니다.</p></div>`;
+ document.body.appendChild(modal);
+}
+async function lbCopyResetCode() {
+ const input=document.getElementById('fdResetCodeValue'), status=document.getElementById('fdResetCopyStatus'); if(!input)return;
+ try {
+  if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(input.value);
+  else { input.focus(); input.select(); if(!document.execCommand('copy'))throw new Error('copy unavailable'); }
+  if(status)status.textContent='복사했어요. 안전한 경로로 사용자에게 전달해 주세요.';
+ } catch(e) {
+  input.focus(); input.select();
+  if(status)status.textContent='자동 복사에 실패했어요. 선택된 코드를 직접 복사해 주세요.';
+ }
+}
+async function lbAdminReset(id,nick) {
+ if(!confirm('먼저 별도 경로로 사용자 본인임을 확인했나요? 확인한 경우에만 '+nick+'님의 재설정 코드를 발급하세요.'))return;
+ try {
+  const r=await lbRpc('admin_issue_password_reset',{p_token:lbGet('fd_tok'),p_player:id});
+  if(r&&r.err)throw new Error(r.err);
+  lbShowResetCode(r.nick,r.code,r.expires_at);
+ } catch(e){alert(lbErr(e));}
 }
 async function lbAdminRole(id,isAdmin) {
  const action=isAdmin?'관리자 권한을 해제':'관리자 권한을 부여';
@@ -4124,7 +4159,7 @@ function menu() {
  st = 'menu';
  ov.style.display = 'flex';
  ov.innerHTML = '<h1>🎮 일반 모드</h1><p>사용할 수식을 선택해 상대와 대결하세요. 승리하면 강화 효과를 골라 다음 라운드에 도전할 수 있어요.<br>🏟️ 전장은 나와 상대 수식의 소속 계 중 하나가 무작위로 선택돼요.</p>' + SLEG + nvSel() + '<div id="cards">' +
- Object.entries(FS).filter(([k, f]) => !f.as).map(([k, f]) => `<div class="c" style="--c:${f.c}" title="${GD[k].t}" onclick="start('${k}')"><b>${f.T(1, 1)}</b>${f.n}<small>${f.d}<br>🧬 ${f.pt}<br>🚀 F: ${f.mn}<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)<br>📏 ${GD[k].r}<br>▲ 강함: ${f.st.map(x => FS[x].s).join(', ')}<br>▼ 약함: ${Object.keys(FS).filter(x => FS[x].st.includes(k)).map(x => FS[x].s).join(', ')}</small></div>`).join('') + '</div><button onclick="guide()">📖 상세 도감</button><button onclick="home()">🏠 홈</button>';
+ Object.entries(FS).filter(([k, f]) => !f.as).map(([k, f]) => `<div class="c" style="--c:${f.c}" title="${GD[k].t}" onclick="start('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small>${f.d}<br>🧬 ${f.pt}<br>🚀 F: ${f.mn}<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)<br>📏 ${GD[k].r}<br>▲ 강함: ${f.st.map(x => FS[x].s).join(', ')}<br>▼ 약함: ${Object.keys(FS).filter(x => FS[x].st.includes(k)).map(x => FS[x].s).join(', ')}</small></div>`).join('') + '</div><button onclick="guide()">📖 상세 도감</button><button onclick="home()">🏠 홈</button>';
 }
 const lab = c => { let s = FS[c.f].T(n1(c.a), n1(c.b)); if (c.f === 'tan')
  s += ' ' + (c.ta || 45) + '°'; if (c.f === 'fac' && c.fk > 0)
@@ -4765,7 +4800,7 @@ function loop(ts) {
  }
  try { draw(); } catch (e) { console.error('Formula Duel draw error:', e); }
  if (CIN && st === 'play') { try { cinDraw(); } catch (e) { console.error('Formula Duel cinematic error:', e); } }
- if (VAR && st === 'play') { try { varDraw(); } catch (e) { console.error('Formula Duel variation error:', e); } }
+ 
  try { tcUpd(); } catch (e) { console.error('Formula Duel touch UI error:', e); }
 }
 function pos(e) { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * WW / r.width; my = (e.clientY - r.top) * WH / r.height; }
@@ -5100,7 +5135,7 @@ function gdet(k) {
  ov.style.display = 'flex';
  const f = FS[k], g = GS[k], ks = Object.keys(FS), i = ks.indexOf(k), pv = ks[(i + ks.length - 1) % ks.length], nx = ks[(i + 1) % ks.length];
  const rows = [['⚔️ Q 위력', g.q / 40, g.qs], ['💥 E(궁) 위력', g.e / 130, g.es], ['⏱️ 연사력', 1 / f.qcd / 2.8, `Q 쿨 ${f.qcd}초 (초당 ${(1 / f.qcd).toFixed(1)}발)`], ['🚀 탄속', g.sp / 1000, g.ss], ['📏 사거리', g.rq / 1000, g.rs], ['🔋 궁 충전', (62 - UN[k]) / 28, `피해 ${UN[k]} 누적 시 100% (낮을수록 빨라요)`]];
- ov.innerHTML = `<div class="c" style="--c:${f.c};width:min(94%,560px);cursor:default;box-sizing:border-box"><b style="font-size:24px">${f.T(1, 1)} · ${f.n}</b><small style="font-size:13px;line-height:1.6">⚔️ ${f.d}<br>🗡️ 공격 스타일: ${f.pt}<br>📏 추천 거리: ${GD[k].r}<br>🎚️ 난이도: <b>${DST(k)}</b> — ${GM[k].why}<br>🚀 F 격추 미사일: ${f.mn} (${g.fm})<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)</small><div style="margin:8px 0;font-size:13px">${rows.map(([l, v, t]) => `<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:104px;flex:none">${l}</span>${gbar(v)}<span style="font-size:12px;color:var(--mut)">${t}</span></div>`).join('')}</div>${k === 'tan' ? TANDOC : ''}<small style="font-size:12px;line-height:1.6">⏳ 쿨다운: Q ${f.qcd}초 · E ${f.ecd}초${f.rcd ? ` · R ${f.rcd}초` : ''} · F 1초<br>▲ 강함 (피해 ×1.4): ${gl(f.st)}<br>▼ 약함 (피해 ×0.7): ${gl(wk(k))}<br>🔥 라이벌: ${rvTxt(k)}<br>💡 ${GD[k].t}<br><br>🏆 <b>고인물 되는 법</b><br>${GM[k].mt.map((t, i) => `${i + 1}. ${t}`).join('<br>')}<br>⚠️ <b>흔한 실수</b>: ${GM[k].bad}</small></div><div><button onclick="gdet('${pv}')">◀ ${FS[pv].n}</button><button onclick="guide()">📖 도감</button><button onclick="gdet('${nx}')">${FS[nx].n} ▶</button></div><p style="font-size:11px;color:var(--mut)">※ 수치는 공격·사거리 보정이 1.0일 때 기준이에요. 막대는 ${Object.keys(FS).length}개 수식 중 상대적인 크기예요.</p>`;
+ ov.innerHTML = `<div class="c" style="--c:${f.c};width:min(94%,560px);cursor:default;box-sizing:border-box"><b style="font-size:24px">${prettyFormula(prettyFormula(f.T(1, 1)))} · ${f.n}</b><small style="font-size:13px;line-height:1.6">⚔️ ${f.d}<br>🗡️ 공격 스타일: ${f.pt}<br>📏 추천 거리: ${GD[k].r}<br>🎚️ 난이도: <b>${DST(k)}</b> — ${GM[k].why}<br>🚀 F 격추 미사일: ${f.mn} (${g.fm})<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)</small><div style="margin:8px 0;font-size:13px">${rows.map(([l, v, t]) => `<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:104px;flex:none">${l}</span>${gbar(v)}<span style="font-size:12px;color:var(--mut)">${t}</span></div>`).join('')}</div>${k === 'tan' ? TANDOC : ''}<small style="font-size:12px;line-height:1.6">⏳ 쿨다운: Q ${f.qcd}초 · E ${f.ecd}초${f.rcd ? ` · R ${f.rcd}초` : ''} · F 1초<br>▲ 강함 (피해 ×1.4): ${gl(f.st)}<br>▼ 약함 (피해 ×0.7): ${gl(wk(k))}<br>🔥 라이벌: ${rvTxt(k)}<br>💡 ${GD[k].t}<br><br>🏆 <b>고인물 되는 법</b><br>${GM[k].mt.map((t, i) => `${i + 1}. ${t}`).join('<br>')}<br>⚠️ <b>흔한 실수</b>: ${GM[k].bad}</small></div><div><button onclick="gdet('${pv}')">◀ ${FS[pv].n}</button><button onclick="guide()">📖 도감</button><button onclick="gdet('${nx}')">${FS[nx].n} ▶</button></div><p style="font-size:11px;color:var(--mut)">※ 수치는 공격·사거리 보정이 1.0일 때 기준이에요. 막대는 ${Object.keys(FS).length}개 수식 중 상대적인 크기예요.</p>`;
 }
 const TANDOC = `<div class="pn" style="text-align:left;margin:8px 0;max-width:560px"><h2>// 📐 직각삼각형 · 각도 선택</h2><svg viewBox="0 0 300 150" style="width:100%;max-width:340px;display:block;margin:0 auto"><g stroke-linecap="round"><line x1="20" y1="130" x2="215" y2="17" stroke="#84cc16" stroke-width="3"/><line x1="215" y1="17" x2="280" y2="130" stroke="#84cc16" stroke-width="3"/><line x1="20" y1="130" x2="280" y2="130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/></g><path d="M204.6 23 L210.6 33.4 L221 27.4" fill="none" stroke="#4338ca" stroke-width="2"/><g font-family="system-ui" font-size="11" fill="#4338ca"><text x="6" y="146">S 나</text><text x="258" y="146">T 상대</text><text x="205" y="12" text-anchor="end">C 꺾이는 점 (90°)</text><text x="44" y="124">θ</text><text x="92" y="64">밑변 D·cosθ</text><text x="236" y="84">높이 D·sinθ</text><text x="120" y="144" fill="#64748b">빗변 D = 조준 거리</text></g></svg><div class="fx" style="line-height:1.6">시작 전에 30° · 45° · 60° 중 하나를 골라요. 총알은 직각삼각형의 두 변을 따라 날아가요 — 조준 방향에서 θ만큼 비스듬히 <span style="font-weight:800;color:#4338ca">밑변(D·cosθ)</span>을 직진하다가, <span style="font-weight:800;color:#4338ca">직각(90°)</span>으로 꺾어 <span style="font-weight:800;color:#4338ca">높이(D·sinθ)</span>를 따라 상대에게 들어가요. (D = 조준한 지점까지 거리 · tanθ = 높이 ÷ 밑변)</div><table style="margin:6px auto;font-size:12px"><tr><th>각도</th><th>tan θ</th><th>직진 → 꺾인 뒤</th><th>Q 직각 꺾임탄</th><th>E 삼각 포위(탄당)</th></tr><tr><td><span style="font-weight:800;color:#4338ca">30°</span> 저각 저격</td><td>≈ 0.58</td><td>87% → 50%</td><td>속도 950 · 위력 20 · 쿨다운 ×1.3</td><td>36</td></tr><tr><td><span style="font-weight:800;color:#4338ca">45°</span> 균형</td><td>1</td><td>71% → 71%</td><td>속도 820 · 위력 16</td><td>32</td></tr><tr><td><span style="font-weight:800;color:#4338ca">60°</span> 광각 우회</td><td>≈ 1.73</td><td>50% → 87%</td><td>속도 720 · 위력 15 · 쿨다운 ×0.85</td><td>28</td></tr></table><div class="fx" style="line-height:1.6">🔹 <span style="font-weight:800;color:#4338ca">Q</span>: 쏠 때마다 좌·우를 번갈아 꺾여요. 멀리서 맞힐수록 피해가 늘어요(최대 약 2배). 방패에 막히고 다른 탄과 부딪히면 상쇄돼요.<br>🔹 <span style="font-weight:800;color:#4338ca">E(궁)</span>: 좌·우 꺾임탄 2발 + 빗변 직진탄 1발, 총 3발이 상대 위치에 <span style="font-weight:800;color:#4338ca">동시에</span> 도착해요(삼각 포위). F 미사일에 격추되지 않아요.<br>🔹 <span style="font-weight:800;color:#4338ca">벽 반사</span>: 탄젠트 탄환은 전장 벽에 처음 닿으면 튕겨 나오고, 두 번째로 닿으면 그대로 밖으로 나가요.<br>🔹 꺾이는 점은 조준한 지점 기준이라, 상대가 움직이면 어긋나요 — 상대가 갈 곳을 미리 조준하세요. (컴퓨터 상대가 탄젠트이면 각도는 랜덤이에요.)</div></div>`;
 const SLEG = '<p style="font-size:12px;max-width:700px;margin:6px auto">🔶 <b>궁극기(E)</b>: 상대를 맞혀 게이지 100%를 채우면 사용 가능해요. 게이지는 라운드마다 초기화돼요.</p><div style="font-size:12px;max-width:700px;margin:6px auto;text-align:left;line-height:1.65"><b>📘 공격 유형은 크게 5가지예요</b><br>🗡️ <b>직선형</b>: 총알처럼 곧게 날아가요. 빠르거나 연속으로 발사되는 변형도 여기에 포함돼요.<br>〰️ <b>곡선형</b>: 휘거나 흔들리고, 되돌아오거나 꺾이며 날아가요. 움직임을 예측하기 어려워요.<br>🎯 <b>투척·폭발형</b>: 포물선으로 날아가거나 목표 지점에서 폭발해요. 일반 방패를 통과하며 F 미사일로 요격할 수 있어요.<br>💥 <b>확산·장판형</b>: 여러 방향으로 퍼지거나 일정한 범위에 피해를 줘요. 충격파처럼 몸 주변에서 퍼지는 공격도 포함돼요.<br>👻 <b>특수형</b>: 순간이동하듯 깜빡이거나, 빔·탄막·수렴 공격처럼 독특한 규칙으로 작동해요. 수식마다 방어 상호작용이 달라요.<br><span style="color:#64748b">※ 일반 방패는 기본 탄환을 막고 탄끼리 상쇄해요. 방패를 통과하는 공격도 있으며, F 미사일은 요격 가능한 탄만 격추해요.</span></div>';
@@ -5109,7 +5144,7 @@ const gl = a => a.map(x => `${FS[x].s} ${FS[x].n}`).join(', ') || '없음';
 function guide() {
  st = 'menu';
  ov.style.display = 'flex';
- ov.innerHTML = '<h1>📖 수식 도감</h1><p>각 수식의 공격 방식과 상성을 확인할 수 있어요. 카드를 누르면 능력치와 운용법을 자세히 볼 수 있어요.</p>' + DLEG + SLEG + rvGuide() + '<div id="cards">' + Object.entries(FS).map(([k, f]) => `<div class="c" style="--c:${f.c};width:250px" onclick="gdet('${k}')"><b>${f.T(1, 1)} · ${f.n}</b><small>⚔️ ${f.d}<br>🗡️ 공격 스타일: ${f.pt}<br>🚀 F: ${f.mn}<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)<br>📏 추천 거리: ${GD[k].r}<br>🎚️ 난이도: ${DST(k)}<br>🏟️ 홈 전장: ${AWF[k] ? ARN[AWF[k]].n : '없음'}<br>▲ 강함: ${gl(f.st)}<br>▼ 약함: ${gl(wk(k))}<br>🔥 라이벌: ${rvTxt(k)}<br>💡 ${GD[k].t}<br>🏆 <b>고인물 핵심</b>: ${GM[k].one}<br><span style="color:var(--c);font-weight:700">▶ 눌러서 능력치 자세히 보기</span></small></div>`).join('') + '</div><div><button onclick="menu()">🎮 일반 모드</button><button onclick="home()">🏠 홈</button></div>';
+ ov.innerHTML = '<h1>📖 수식 도감</h1><p>각 수식의 공격 방식과 상성을 확인할 수 있어요. 카드를 누르면 능력치와 운용법을 자세히 볼 수 있어요.</p>' + DLEG + SLEG + rvGuide() + '<div id="cards">' + Object.entries(FS).map(([k, f]) => `<div class="c" style="--c:${f.c};width:250px" onclick="gdet('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))} · ${f.n}</b><small>⚔️ ${f.d}<br>🗡️ 공격 스타일: ${f.pt}<br>🚀 F: ${f.mn}<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)<br>📏 추천 거리: ${GD[k].r}<br>🎚️ 난이도: ${DST(k)}<br>🏟️ 홈 전장: ${AWF[k] ? ARN[AWF[k]].n : '없음'}<br>▲ 강함: ${gl(f.st)}<br>▼ 약함: ${gl(wk(k))}<br>🔥 라이벌: ${rvTxt(k)}<br>💡 ${GD[k].t}<br>🏆 <b>고인물 핵심</b>: ${GM[k].one}<br><span style="color:var(--c);font-weight:700">▶ 눌러서 능력치 자세히 보기</span></small></div>`).join('') + '</div><div><button onclick="menu()">🎮 일반 모드</button><button onclick="home()">🏠 홈</button></div>';
 }
 function home() {
  window.ASON = 0; window.ASVS = 0; AFX = [];
@@ -5136,7 +5171,7 @@ else {
  afterPick = leagueHome;
  create();
 } }
-function create() { ov.style.display = 'flex'; ov.innerHTML = `<h1>🧬 내 캐릭터 만들기</h1><p>이름을 정하고 수식을 고르세요 (수식을 바꾸면 진행 중인 시즌이 초기화돼요)</p><input id="nm" maxlength=10 value="${S.my || '나의 캐릭터'}" style="font-size:16px;padding:6px;border-radius:8px;border:2px solid #c7d2fe"><div id="cards">` + Object.entries(FS).filter(([k, f]) => !f.as).map(([k, f]) => `<div class="c" style="--c:${f.c}" onclick="pick('${k}')"><b>${f.T(1, 1)}</b>${f.n}</div>`).join('') + '</div>'; }
+function create() { ov.style.display = 'flex'; ov.innerHTML = `<h1>🧬 내 캐릭터 만들기</h1><p>이름을 정하고 수식을 고르세요 (수식을 바꾸면 진행 중인 시즌이 초기화돼요)</p><input id="nm" maxlength=10 value="${S.my || '나의 캐릭터'}" style="font-size:16px;padding:6px;border-radius:8px;border:2px solid #c7d2fe"><div id="cards">` + Object.entries(FS).filter(([k, f]) => !f.as).map(([k, f]) => `<div class="c" style="--c:${f.c}" onclick="pick('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}</div>`).join('') + '</div>'; }
 function pick(k) { const n = (document.getElementById('nm').value || '나의 캐릭터').slice(0, 10); if (k !== S.f) {
  S.lg = null;
  S.vs = {};
@@ -5302,7 +5337,7 @@ function lgCal() {
  tag = '예정';
  col = '#94a3b8';
  }
- cells += `<div style="width:112px;border:2px solid ${cur ? '#8b5cf6' : f.c};border-radius:8px;padding:5px;font-size:11px;line-height:1.5;${cur ? 'background:rgba(139,92,246,.15);' : ''}${r < L.rd ? 'opacity:.8;' : ''}"><div style="color:var(--mut)">${r + 1}번째 경기 ${rv} ${lgHost(o, 0, r) === S.f ? '🏠' : '✈️'}</div><b style="color:${f.c}">${f.T(1, 1)} ${f.n}</b><div style="color:${col};font-weight:700">${tag}</div></div>`;
+ cells += `<div style="width:112px;border:2px solid ${cur ? '#8b5cf6' : f.c};border-radius:8px;padding:5px;font-size:11px;line-height:1.5;${cur ? 'background:rgba(139,92,246,.15);' : ''}${r < L.rd ? 'opacity:.8;' : ''}"><div style="color:var(--mut)">${r + 1}번째 경기 ${rv} ${lgHost(o, 0, r) === S.f ? '🏠' : '✈️'}</div><b style="color:${f.c}">${prettyFormula(prettyFormula(f.T(1, 1)))} ${f.n}</b><div style="color:${col};font-weight:700">${tag}</div></div>`;
  }
  st = 'menu';
  ov.style.display = 'flex';
@@ -5325,7 +5360,7 @@ function cond(o, po) {
  const ctxT = po ? `${PSN[L.ps.st]} ${L.ps.ser.lg.length + 1}차전 (${L.ps.ser.wa}:${L.ps.ser.wb})` : `${L.season}시즌 · 정규시즌 ${L.rd + 1}/${L.sc.length}번째 경기`;
  const card = (k, me) => {
  const f = FS[k], lv = condLv(k), [lt, lc] = CL[lv], fm = (L.fm || {})[k] || [], mk = fm.map(x => `<b style="color:${x === 'W' ? '#16a34a' : '#dc2626'}">${x === 'W' ? '승' : '패'}</b>`).join(' ') || '기록 없음', hp = (me ? 100 + S.u.h * 15 : 110 + L.season * 10) * HPM, a = (me ? 1 + S.u.a * .06 : 1) * condMul(k), cdp = me ? M.round((1 - M.pow(.97, S.u.c)) * 100) : 0, spp = me ? S.u.s * 3 : 0, hgp = me ? M.round(S.u.g * HM_W * 100) : 0, m = mult(k, me ? o : S.f), rp = M.round((condRg(k) - 1) * 1000) / 10, sg = v => (v > 0 ? '+' : '') + v;
- return `<div class="c" style="--c:${f.c};width:235px;cursor:default"><b>${me ? '🙋 ' + S.my : '상대'} · ${f.T(1, 1)}</b>${f.n}<small style="font-size:12px;line-height:1.75">컨디션 <b style="color:${lc}">${lt}</b><br>최근 5경기 ${mk}<br>📊 ${carTxt(k)}<br>❤️ 체력 ${hp}<br>⚔️ 위력 ×${a.toFixed(2)} · 🎯 사정거리 ${sg(rp)}%<br>⏱️ 쿨다운 −${cdp}% · 👟 이동 +${spp}%<br>🎯 탄환 유도 +${hgp}%<br>🔶 궁 게이지 0%<br>상성 ${m > 1 ? '<b style="color:#d97706">유리 ▲ ×1.4</b>' : m < 1 ? '<b style="color:#e11d48">불리 ▼ ×0.7</b>' : '보통'}</small></div>`;
+ return `<div class="c" style="--c:${f.c};width:235px;cursor:default"><b>${me ? '🙋 ' + S.my : '상대'} · ${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small style="font-size:12px;line-height:1.75">컨디션 <b style="color:${lc}">${lt}</b><br>최근 5경기 ${mk}<br>📊 ${carTxt(k)}<br>❤️ 체력 ${hp}<br>⚔️ 위력 ×${a.toFixed(2)} · 🎯 사정거리 ${sg(rp)}%<br>⏱️ 쿨다운 −${cdp}% · 👟 이동 +${spp}%<br>🎯 탄환 유도 +${hgp}%<br>🔶 궁 게이지 0%<br>상성 ${m > 1 ? '<b style="color:#d97706">유리 ▲ ×1.4</b>' : m < 1 ? '<b style="color:#e11d48">불리 ▼ ×0.7</b>' : '보통'}</small></div>`;
  };
  ov.innerHTML = `<h1>${RVB ? '🔥 라이벌전 · 경기 전 컨디션' : '📋 경기 전 컨디션'}</h1><p>${ctxT}</p>${arLine(o, po)}${rvBanner()}<div id="cards">${card(S.f, 1)}<div style="align-self:center;text-align:center;font-weight:800;color:#8b5cf6">VS<div style="font-size:11px;font-weight:600;color:var(--mut);margin-top:4px;line-height:1.5">상대전적<br><span style="color:var(--fg)">${vsTxt(o)}</span></div></div>${card(o, 0)}</div><p style="font-size:12px">컨디션이 좋으면 위력·사정거리가 늘고, 나빠도 조금만 줄어요 · 확인을 누르면 카운트다운 후 시작해요</p><div><button onclick="${RVB ? 'tactics' : 'playLg'}('${o}'${po ? ',1' : ''})">${RVB ? '🧠 작전 짜기' : '✅ 확인 · 경기 시작'}</button><button id="bct" onclick="bcTog()">📺 중계 ${S.bcOff ? 'OFF' : 'ON'}</button><button id="opt" onclick="opTog()">🎬 오프닝·클로징 ${S.opOff ? 'OFF' : 'ON'}</button><button id="vot" onclick="voTog()">🔊 음성 ${S.vOff ? 'OFF' : 'ON'}</button>${voSel()}<button id="vpb" onclick="vpTog()">🎚️ 톤 ${TONES[vpCur()][0]}</button><button id="bgb" onclick="bgTog()">🎵 BGM ${S.mOff ? 'OFF' : 'ON'}</button><button onclick="${po ? 'psHome()' : 'leagueHome()'}">↩ 뒤로</button></div>`;
 }
@@ -7123,15 +7158,15 @@ function stopQHold(e) { if (qHold.id === null || (e && e.pointerId !== qHold.id)
  return; if (qHold.timer !== null)
  clearInterval(qHold.timer); qHold = { id: null, timer: null }; }
 Object.keys(TBS).forEach(k => { const b = TBS[k]; b.addEventListener('pointerdown', e => { e.preventDefault(); if (tcSkip())
- return; if (!AIM.on)
- aimAuto(); fire(pl, k, mx, my); if (k === 'q') {
+ return; if (!AIM.on && (TOUCH || (S && S.auto)))
+  aimAuto(); fire(pl, k, mx, my); if (k === 'q') {
  stopQHold();
  qHold.id = e.pointerId;
  try {
  b.setPointerCapture(e.pointerId);
  }
  catch (_) { }
- qHold.timer = setInterval(() => { if (!TOUCH || st !== 'play' || ov.style.display !== 'none' || !pl) {
+ qHold.timer = setInterval(() => { if (st !== 'play' || ov.style.display !== 'none' || !pl) {
  stopQHold();
  return;
  } fire(pl, 'q', mx, my); }, 50);
@@ -7153,11 +7188,11 @@ document.getElementById('tpT').addEventListener('pointerdown', e => { e.preventD
 document.getElementById('tpV').addEventListener('pointerdown', e => { e.preventDefault(); if (LG)
  voTog(); });
 function tcUpd() {
- const on = TOUCH && st === 'play' && ov.style.display === 'none' && !!pl && (!(T2 && T2.pv) || window.onlOn);
+ const on = st === 'play' && ov.style.display === 'none' && !!pl && (!(T2 && T2.pv) || window.onlOn);
  if (on !== TCon) {
  TCon = on;
  tc.classList.toggle('on', on);
- document.body.classList.toggle('playing', on);
+ document.body.classList.toggle('playing', on && TOUCH);
  if (on) {
  tc.classList.remove('hn');
  void tc.offsetWidth;
@@ -7177,13 +7212,13 @@ function tcUpd() {
  return;
  document.body.classList.toggle('lg', !!LG);
  const ng = !!(OP || CLS);
- tc.classList.toggle('nb', ng);
+ tc.classList.toggle('nb', ng); tc.classList.toggle('dk', !TOUCH);
  if (ng)
  return;
  if (AIM.on)
- fire(pl, 'q', mx, my);
- else
- aimAuto();
+  fire(pl, 'q', mx, my);
+ else if (TOUCH)
+  aimAuto();
  const f = FS[pl.f], sk = SK[pl.f];
  for (const k of ['q', 'e', 'r', 'm', 'gd']) {
  let vis = 1, p, sm;
@@ -7212,7 +7247,7 @@ function tcUpd() {
  el.classList.toggle('rdy', p >= 1);
  el.lastElementChild.textContent = sm;
  }
- if (innerHeight > innerWidth) {
+ if (TOUCH && innerHeight > innerWidth) {
  if (!rotT)
  rotT = performance.now();
  rotEl.style.display = performance.now() - rotT < 3500 ? 'block' : 'none';
@@ -10374,7 +10409,7 @@ requestAnimationFrame(loop);
  let busy = 0;
  const R = (a, b) => a + Math.random() * (b - a), U = ['vmax', 'vmax'];
  function item(p, i, N) {
- const k = FK()[M.random() * FK().length | 0], f = FS[k], txt = i % 3 ? f.s : f.T(1, 1), a = R(0, TAU), fc = i % 2 ? 'var(--c1)' : '#fff';
+ const k = FK()[M.random() * FK().length | 0], f = FS[k], txt = i % 3 ? f.s : prettyFormula(prettyFormula(f.T(1, 1))), a = R(0, TAU), fc = i % 2 ? 'var(--c1)' : '#fff';
  let x0, y0, x1, y1, r0 = R(-25, 25), r1 = R(-25, 25), d = R(0, 1.1);
  if (p === 'rain') {
  x0 = x1 = R(-48, 48);
@@ -10784,7 +10819,7 @@ requestAnimationFrame(loop);
  const L = ASL();
  if (!L.includes(N.myF))
  N.myF = L[0];
- ov.innerHTML = `<div class="pg"><h1 style="text-align:center">🌟 올스타 온라인 대전</h1><p style="text-align:center">방 코드로 친구와 연결해서 <b>과학 수식 올스타끼리</b> 실시간 1대1 · 체력은 둘 다 ${ASHP()} (올스타전과 같은 ${ASHP() / 100}배) · 올스타전과 같은 밸런스 보정이 적용돼요<br><small>대전이 멈추지 않도록 궁극기 전체화면 컷신은 생략하고, 궁극기 이름·이펙트는 그대로 나와요 · 일반 온라인 대전과 방 코드는 따로 쓰여요</small></p><div class="pn"><h2>// 내 올스타 고르기</h2><div id="cards">${L.map(k => { const f = FS[k], g = typeof GAD !== 'undefined' && GAD[k]; return `<div class="c" data-k="${k}" style="--c:${f.c};${N.myF === k ? 'outline:4px solid #7c3aed;outline-offset:2px;' : ''}" onclick="onlAsSet('${k}')"><b>${f.T(1, 1)}</b>${f.n}<small>${f.d}<br>Q ${f.qcd}초 · E ${f.ecd}초${g ? `<br>🧰 X ${g.ic} ${g.n} (쿨 ${g.cd}초)` : ''}</small></div>`; }).join('')}</div><div class="fx">이동 W A S D · 기본 Q · 궁 E(Space) · 방패/압축 R · 격추 F · 가젯 X · 모바일은 화면을 가로로 돌리면 조이스틱 + 스킬 버튼이 나와요</div></div><div class="pn"><h2>// ⚡ 빠른 매칭</h2><button onclick="onlQuick()">⚡ 상대 찾기</button><button onclick="olBoard()">🏅 온라인 레이팅</button><div class="fx">방 코드 없이, 같은 모드를 기다리는 사람과 바로 연결돼요. 로그인하면 승패가 레이팅에 기록돼요.</div><div id="olme" class="fx"></div></div><div class="pn"><h2>// 방장이 되기</h2><button onclick="onlCreate()">방 만들기</button></div><div class="pn"><h2>// 친구 방에 참가</h2><input id="onc" maxlength="4" placeholder="방 코드 4자리" style="font-size:18px;padding:7px 10px;width:130px;text-transform:uppercase;border-radius:8px;border:2px solid #c7d2fe"><button onclick="onlJoin()">참가</button></div><p id="onst" style="text-align:center;min-height:24px"></p><div style="text-align:center"><button onclick="home()">홈</button></div></div>`;
+ ov.innerHTML = `<div class="pg"><h1 style="text-align:center">🌟 올스타 온라인 대전</h1><p style="text-align:center">방 코드로 친구와 연결해서 <b>과학 수식 올스타끼리</b> 실시간 1대1 · 체력은 둘 다 ${ASHP()} (올스타전과 같은 ${ASHP() / 100}배) · 올스타전과 같은 밸런스 보정이 적용돼요<br><small>대전이 멈추지 않도록 궁극기 전체화면 컷신은 생략하고, 궁극기 이름·이펙트는 그대로 나와요 · 일반 온라인 대전과 방 코드는 따로 쓰여요</small></p><div class="pn"><h2>// 내 올스타 고르기</h2><div id="cards">${L.map(k => { const f = FS[k], g = typeof GAD !== 'undefined' && GAD[k]; return `<div class="c" data-k="${k}" style="--c:${f.c};${N.myF === k ? 'outline:4px solid #7c3aed;outline-offset:2px;' : ''}" onclick="onlAsSet('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small>${f.d}<br>Q ${f.qcd}초 · E ${f.ecd}초${g ? `<br>🧰 X ${g.ic} ${g.n} (쿨 ${g.cd}초)` : ''}</small></div>`; }).join('')}</div><div class="fx">이동 W A S D · 기본 Q · 궁 E(Space) · 방패/압축 R · 격추 F · 가젯 X · 모바일은 화면을 가로로 돌리면 조이스틱 + 스킬 버튼이 나와요</div></div><div class="pn"><h2>// ⚡ 빠른 매칭</h2><button onclick="onlQuick()">⚡ 상대 찾기</button><button onclick="olBoard()">🏅 온라인 레이팅</button><div class="fx">방 코드 없이, 같은 모드를 기다리는 사람과 바로 연결돼요. 로그인하면 승패가 레이팅에 기록돼요.</div><div id="olme" class="fx"></div></div><div class="pn"><h2>// 방장이 되기</h2><button onclick="onlCreate()">방 만들기</button></div><div class="pn"><h2>// 친구 방에 참가</h2><input id="onc" maxlength="4" placeholder="방 코드 4자리" style="font-size:18px;padding:7px 10px;width:130px;text-transform:uppercase;border-radius:8px;border:2px solid #c7d2fe"><button onclick="onlJoin()">참가</button></div><p id="onst" style="text-align:center;min-height:24px"></p><div style="text-align:center"><button onclick="home()">홈</button></div></div>`;
  };
  window.onlAsSet = k => { N.myF = k; document.querySelectorAll('#cards .c').forEach(e => { e.style.outline = e.dataset.k === k ? '4px solid #7c3aed' : ''; e.style.outlineOffset = e.dataset.k === k ? '2px' : ''; }); };
  window.onlCreate = () => { const c = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[M.random() * 32 | 0]).join(''); conn(c, 1); };
@@ -11728,7 +11763,7 @@ requestAnimationFrame(loop);
  } const t = hms(leftMs()); a.textContent = t; }, 1000); }
  const chips = R => (R.chips || []).map(c => `<span class="dcc">${c}</span>`).join('');
  const ruleBox = (R, small) => `<div class="pn dcr"><h2>// 오늘의 규칙 · ${R.k}</h2><div class="pr"><div class="big" style="font-size:${small ? 40 : 54}px">${R.e}</div><div><div style="font-size:${small ? 17 : 21}px;font-weight:800">${R.n}</div><div style="font-size:13px;line-height:1.5;margin-top:2px">${rDesc(R)}</div></div></div><div style="margin-top:6px">${chips(R)}</div></div>`;
- const fCard = (k, w) => { const f = FS[k]; return `<div class="c" style="--c:${f.c}${w ? `;width:${w}` : ''}" onclick="dcStart('${k}')"><b>${f.T(1, 1)}</b>${f.n}<small>${f.d}<br>🧬 ${f.pt}<br>🚀 F: ${f.mn}</small></div>`; };
+ const fCard = (k, w) => { const f = FS[k]; return `<div class="c" style="--c:${f.c}${w ? `;width:${w}` : ''}" onclick="dcStart('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small>${f.d}<br>🧬 ${f.pt}<br>🚀 F: ${f.mn}</small></div>`; };
  window.dcHome = function () {
  st = 'menu';
  ov.style.display = 'flex';
@@ -12124,10 +12159,10 @@ requestAnimationFrame(loop);
  let NOFX = 0; // 1이면 궁 연출을 만들지 않아요 (밸런스 점검 중)
  // ---------- 수식 4종 ----------
  Object.assign(FS, {
- fou: { s: 'F(ω)', c: AC.fou, as: 1, n: '푸리에 급수', pt: 'Q 진동형(5배음 동시 발사) · E 연계형(9배음 연쇄 유도탄)', mn: '배음 미사일', T: (a, b) => `${a}·Σ sin(n·${b}x)/n`, d: 'Q 1~5배음 합성 파동탄 / E 9배음 연쇄 유도탄 / X 위상 동기화', qcd: .56, ecd: 5.0, st: ['sch'] },
- emc: { s: 'mc²', c: AC.emc, as: 1, n: 'E=mc²', pt: 'Q 투척형(핵분열탄 + 파편) · E 폭발형(핵폭발 + 낙진 + 충격파)', mn: '핵 미사일', T: (a, b) => `E=${a}·m·c²`, d: 'Q 핵분열 포탄 / E 핵폭발 + 낙진 + 충격파 / X 질량 에너지 변환(무적)', qcd: .92, ecd: 6.2, st: ['fou'] },
- sch: { s: 'ψ', c: AC.sch, as: 1, n: '슈뢰딩거 방정식', pt: 'Q 변칙형(관측하면 3갈래 붕괴) · E 폭발형(확률 구름 10발)', mn: '확률 미사일', T: (a, b) => `iħ∂ψ/∂t=${a}·Ĥψ`, d: 'Q 중첩탄(날다가 3갈래로 붕괴) / E 파동함수 붕괴 확률 구름 / X 양자 터널링', qcd: .92, ecd: 7.5, st: ['zet'] },
- zet: { s: 'ζ', c: AC.zet, as: 1, n: '리만 제타 함수', pt: 'Q 일반형(3점사 · 적중할수록 위력 급수 발산) · E 장판형(임계선 영점 폭격)', mn: '영점 미사일', T: (a, b) => `${a}·Σ 1/n^${b}`, d: 'Q 3점사 / E 임계선 영점 폭격 / 맞힐수록 피해 최대 ×1.8 / X 해석적 연속(회복)', qcd: .82, ecd: 7.0, st: ['emc'] }
+ fou: { s: 'F(ω)', c: AC.fou, as: 1, n: '푸리에 급수', pt: 'Q 진동형(5배음 동시 발사) · E 연계형(9배음 연쇄 유도탄)', mn: '배음 미사일', T: (a, b) => `${fmtMul(a, `Σ sin(${Number(b) === 1 ? 'nx' : `n·${b}x`})/n`)}`, d: 'Q 1~5배음 합성 파동탄 / E 9배음 연쇄 유도탄 / X 위상 동기화', qcd: .56, ecd: 5.0, st: ['sch'] },
+ emc: { s: 'mc²', c: AC.emc, as: 1, n: 'E=mc²', pt: 'Q 투척형(핵분열탄 + 파편) · E 폭발형(핵폭발 + 낙진 + 충격파)', mn: '핵 미사일', T: (a, b) => `E=${fmtMul(a, 'm·c²')}`, d: 'Q 핵분열 포탄 / E 핵폭발 + 낙진 + 충격파 / X 질량 에너지 변환(무적)', qcd: .92, ecd: 6.2, st: ['fou'] },
+ sch: { s: 'ψ', c: AC.sch, as: 1, n: '슈뢰딩거 방정식', pt: 'Q 변칙형(관측하면 3갈래 붕괴) · E 폭발형(확률 구름 10발)', mn: '확률 미사일', T: (a, b) => `iħ∂ψ/∂t=${fmtMul(a, 'Ĥψ')}`, d: 'Q 중첩탄(날다가 3갈래로 붕괴) / E 파동함수 붕괴 확률 구름 / X 양자 터널링', qcd: .92, ecd: 7.5, st: ['zet'] },
+ zet: { s: 'ζ', c: AC.zet, as: 1, n: '리만 제타 함수', pt: 'Q 일반형(3점사 · 적중할수록 위력 급수 발산) · E 장판형(임계선 영점 폭격)', mn: '영점 미사일', T: (a, b) => `${fmtMul(a, `Σ 1/n${Number(b) === 1 ? '' : `^${b}`}`)}`, d: 'Q 3점사 / E 임계선 영점 폭격 / 맞힐수록 피해 최대 ×1.8 / X 해석적 연속(회복)', qcd: .82, ecd: 7.0, st: ['emc'] }
  });
  // ---------- 스킬 ----------
  const clp_ = (x, y) => clp(x, y);
@@ -12346,7 +12381,7 @@ requestAnimationFrame(loop);
  ov.style.display = 'flex';
  const b = S.as && S.as.best ? `🏆 최고 기록: <b>${S.as.best}라운드</b> (${FS[S.as.f] ? FS[S.as.f].n : '-'}) · 도전 ${S.as.runs | 0}회` : '아직 기록이 없어요 — 첫 도전을 해보세요!';
  const wk = k => ASK.filter(x => FS[x].st.includes(k));
- ov.innerHTML = `<h1>🌟 올스타전</h1><p><b>과학 수식 16종</b> 올스타끼리만 붙는 모드예요 · 최신 승률표 기반 밸런스 보정 v2 적용 · 이길 때마다 강화를 골라 라운드를 이어가요<br>상대는 내가 고르지 않은 3종 중 무작위 · 체력은 모두 ${AS.hp}배 · 상성은 <b>푸리에 ▶ 슈뢰딩거 ▶ 제타 ▶ E=mc² ▶ 맥스웰 ▶ 나비에–스토크스 ▶ 아인슈타인 ▶ 파동 ▶ 로런츠 ▶ 플랑크–아인슈타인 ▶ 쿨롱 ▶ 뉴턴 ▶ 베르누이 ▶ 도플러 ▶ 열역학 ▶ 하이젠베르크 ▶ 푸리에</b> 로 한 바퀴 돌아요</p><p style="font-size:13px">${b}</p><div id="cards">${ASK.map(k => { const f = FS[k]; return `<div class="c" style="--c:${f.c}" title="${GD[k].t}" onclick="asStart('${k}')"><b>${f.T(1, 1)}</b>${f.n}<small>${f.d}<br>🧬 ${f.pt}<br>🚀 F: ${f.mn}<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)<br>📏 ${GD[k].r}<br>▲ 강함: ${f.st.map(x => FS[x].s + ' ' + FS[x].n).join(', ')}<br>▼ 약함: ${wk(k).map(x => FS[x].s + ' ' + FS[x].n).join(', ')}</small></div>`; }).join('')}</div><button onclick="asDex()">📖 과학식 (올스타) 도감</button><button onclick="asBalOpen()">⚖️ 올스타 밸런스 점검</button><button onclick="home()">🏠 홈</button>`;
+ ov.innerHTML = `<h1>🌟 올스타전</h1><p><b>과학 수식 16종</b> 올스타끼리만 붙는 모드예요 · 최신 승률표 기반 밸런스 보정 v2 적용 · 이길 때마다 강화를 골라 라운드를 이어가요<br>상대는 내가 고르지 않은 3종 중 무작위 · 체력은 모두 ${AS.hp}배 · 상성은 <b>푸리에 ▶ 슈뢰딩거 ▶ 제타 ▶ E=mc² ▶ 맥스웰 ▶ 나비에–스토크스 ▶ 아인슈타인 ▶ 파동 ▶ 로런츠 ▶ 플랑크–아인슈타인 ▶ 쿨롱 ▶ 뉴턴 ▶ 베르누이 ▶ 도플러 ▶ 열역학 ▶ 하이젠베르크 ▶ 푸리에</b> 로 한 바퀴 돌아요</p><p style="font-size:13px">${b}</p><div id="cards">${ASK.map(k => { const f = FS[k]; return `<div class="c" style="--c:${f.c}" title="${GD[k].t}" onclick="asStart('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small>${f.d}<br>🧬 ${f.pt}<br>🚀 F: ${f.mn}<br>🧰 X 가젯: ${GAD[k].ic} ${GAD[k].n} — ${GAD[k].t} (쿨 ${GAD[k].cd}초)<br>📏 ${GD[k].r}<br>▲ 강함: ${f.st.map(x => FS[x].s + ' ' + FS[x].n).join(', ')}<br>▼ 약함: ${wk(k).map(x => FS[x].s + ' ' + FS[x].n).join(', ')}</small></div>`; }).join('')}</div><button onclick="asDex()">📖 과학식 (올스타) 도감</button><button onclick="asBalOpen()">⚖️ 올스타 밸런스 점검</button><button onclick="home()">🏠 홈</button>`;
  };
  // ---------- 🎆 궁(E) 연출 (그림만 그려요 — 피해·쿨다운·판정은 그대로) ----------
  // ℱ 푸리에: 9배음 파동 + 스펙트럼 막대 + 합성파 / ☢ E=mc²: 경고 → 섬광 → 버섯구름·충격파 / ψ 슈뢰딩거: 확률 구름 → 붕괴 / ζ 제타: 임계선 + 영점 폭발 + 나선
@@ -13617,7 +13652,7 @@ requestAnimationFrame(loop);
  } return r; };
  });
  // 기존 상세 도감과 분리된 올스타 전용 과학식 도감
- window.asDex = function () { const b = S.as && S.as.best ? `최고 기록 ${S.as.best}라운드` : '아직 기록이 없어요'; ov.style.display = 'flex'; st = 'menu'; ov.innerHTML = `<div class="pg"><h1 style="text-align:center">📖 과학식 (올스타) 도감</h1><p style="text-align:center">올스타전 전용 과학수식 16종 · 원소식 제외 · ${b}</p><div id="cards">${ASK.map(k => { const f = FS[k]; return `<div class="c" style="--c:${f.c}"><b>${f.T(1, 1)}</b>${f.n}<small>${f.pt}<br>${f.d}<br>Q ${f.qcd}초 · E ${f.ecd}초<br>상성: ${f.st.map(x => FS[x].n).join(', ')}</small></div>`; }).join('')}</div><div style="text-align:center"><button onclick="asHome()">🌟 올스타전</button><button onclick="home()">🏠 홈</button></div></div>`; };
+ window.asDex = function () { const b = S.as && S.as.best ? `최고 기록 ${S.as.best}라운드` : '아직 기록이 없어요'; ov.style.display = 'flex'; st = 'menu'; ov.innerHTML = `<div class="pg"><h1 style="text-align:center">📖 과학식 (올스타) 도감</h1><p style="text-align:center">올스타전 전용 과학수식 16종 · 원소식 제외 · ${b}</p><div id="cards">${ASK.map(k => { const f = FS[k]; return `<div class="c" style="--c:${f.c}"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small>${f.pt}<br>${f.d}<br>Q ${f.qcd}초 · E ${f.ecd}초<br>상성: ${f.st.map(x => FS[x].n).join(', ')}</small></div>`; }).join('')}</div><div style="text-align:center"><button onclick="asHome()">🌟 올스타전</button><button onclick="home()">🏠 홈</button></div></div>`; };
  // ===== 시즌 3 시각·전투 차별화 핫픽스 =====
  // 기존 DR의 nuke/wave/psi/zeta는 각자 전용 데이터 구조를 요구하므로,
  // 신규 캐릭터는 별도 렌더러를 사용해 컷신에서 텍스트만 남는 문제를 방지합니다.
@@ -13957,7 +13992,7 @@ window.asVsMenu = function () {
  LG = null;
  st = 'menu';
  ov.style.display = 'flex';
- ov.innerHTML = `<h1>⚔️ 올스타 vs 수식</h1><p><b>과학식 올스타 16명</b> 중 한 명이 되어 <b>일반 모드의 수식 캐릭터</b>들과 라운드 대결을 펼쳐요.<br>상대는 일반 수식 풀에서 무작위로 선택되고, 올스타 캐릭터의 체력은 기존 올스타전처럼 3배 적용됩니다. 올스타 기본 공격 쿨타임은 약 0.26초이며, 열역학 제2법칙의 Q는 쿨타임이 없어요.</p><div id="cards">${ASVS_IDS.filter(k => FS[k] && FS[k].as).map(k => { const f = FS[k]; return `<div class="c" style="--c:${f.c}" onclick="asVsStart('${k}')"><b>${f.T(1, 1)}</b>${f.n}<small>${f.d}<br>Q ${f.qcd}초 · E ${f.ecd}초<br>선택해 대결 시작</small></div>`; }).join('')}</div><div style="text-align:center"><button onclick="home()">🏠 홈</button></div>`;
+ ov.innerHTML = `<h1>⚔️ 올스타 vs 수식</h1><p><b>과학식 올스타 16명</b> 중 한 명이 되어 <b>일반 모드의 수식 캐릭터</b>들과 라운드 대결을 펼쳐요.<br>상대는 일반 수식 풀에서 무작위로 선택되고, 올스타 캐릭터의 체력은 기존 올스타전처럼 3배 적용됩니다. 올스타 기본 공격 쿨타임은 약 0.26초이며, 열역학 제2법칙의 Q는 쿨타임이 없어요.</p><div id="cards">${ASVS_IDS.filter(k => FS[k] && FS[k].as).map(k => { const f = FS[k]; return `<div class="c" style="--c:${f.c}" onclick="asVsStart('${k}')"><b>${prettyFormula(prettyFormula(f.T(1, 1)))}</b>${f.n}<small>${f.d}<br>Q ${f.qcd}초 · E ${f.ecd}초<br>선택해 대결 시작</small></div>`; }).join('')}</div><div style="text-align:center"><button onclick="home()">🏠 홈</button></div>`;
 };
 window.asVsStart = function (k) {
  if (!ASVS_IDS.includes(k) || !FS[k] || !FS[k].as)
@@ -14643,4 +14678,221 @@ html, body, body *, button, input, select, textarea, option {
  FD.timer=setInterval(refresh,15000);
  window.addEventListener('storage',e=>{if(e.key==='fd_tok'||e.key==='fd_nick'){FD.adminVerified=false;FD.adminCheckAt=0;refresh();}});
 })();
-</script></body></html><script>fdApplyTouch();</script>
+</script>
+<style id="formula-duel-polish-v2">
+/* 승리 후 업그레이드 전용 화면 */
+#ov.upgrade-screen {
+  --upgrade-ink: #172554;
+  position: absolute;
+  inset: 0;
+  padding: clamp(14px, 3vh, 30px) 14px;
+  overflow-y: auto;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(34,211,238,.27), transparent 28%),
+    radial-gradient(circle at 88% 16%, rgba(244,114,182,.28), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(129,140,248,.24), transparent 42%),
+    linear-gradient(135deg, #f8fbff 0%, #f5f3ff 48%, #fff1f7 100%);
+  backdrop-filter: blur(10px);
+}
+#ov.upgrade-screen::before {
+  content: "∑     π      ∞       √x       ∫       Δ";
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 5vh;
+  color: rgba(99,102,241,.12);
+  font: 800 clamp(22px,5vw,52px) Georgia,serif;
+  letter-spacing: .12em;
+  pointer-events: none;
+  z-index: -1;
+}
+#ov .upgrade-wrap {
+  position: relative;
+  width: min(920px, 100%);
+  margin: auto;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.91), rgba(248,250,255,.82));
+  box-shadow: 0 22px 70px rgba(79,70,229,.17), inset 0 1px 0 #fff;
+}
+#ov .upgrade-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  padding: 5px 12px;
+  border: 1px solid rgba(99,102,241,.18);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e0f2fe, #f3e8ff, #fce7f3);
+  color: #6366a5;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+#ov.upgrade-screen h1 {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.15;
+  background: linear-gradient(100deg, #0284c7 5%, #7c3aed 52%, #db2777 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 5px 12px rgba(124,58,237,.16));
+}
+#ov .upgrade-sub {
+  margin: 8px 0 15px;
+  color: #64748b;
+  font-size: clamp(12px, 2vw, 15px);
+  font-weight: 700;
+}
+#ov .upgrade-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  padding: 9px 16px;
+  border: 1px solid rgba(99,102,241,.18);
+  border-radius: 14px;
+  background: rgba(238,242,255,.78);
+  color: #64748b;
+  font-size: 11px;
+}
+#ov .upgrade-equation b {
+  color: #4338ca;
+  font-size: 14px;
+  font-weight: 900;
+}
+#ov .upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+  width: 100%;
+}
+#ov .upgrade-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 15px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 19px;
+  background: linear-gradient(135deg, var(--uc1), var(--uc2));
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 8px 18px var(--ushadow), inset 0 1px 0 rgba(255,255,255,.4);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+#ov .upgrade-card::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: -35px;
+  top: -43px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(255,255,255,.07), 0 0 0 25px rgba(255,255,255,.05);
+}
+#ov .upgrade-card:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 14px 26px var(--ushadow), inset 0 1px 0 rgba(255,255,255,.5);
+}
+#ov .upgrade-card:focus-visible {
+  outline: 3px solid #1e293b;
+  outline-offset: 3px;
+}
+#ov .upgrade-card:disabled {
+  filter: grayscale(.75);
+  opacity: .48;
+  cursor: not-allowed;
+}
+#ov .upgrade-card .upgrade-icon {
+  font-size: 23px;
+  line-height: 1.1;
+  filter: drop-shadow(0 2px 3px rgba(15,23,42,.18));
+}
+#ov .upgrade-card b { color: #fff; font-size: 16px; }
+#ov .upgrade-card strong { color: rgba(255,255,255,.98); font-size: 12px; line-height: 1.4; }
+#ov .upgrade-card small { color: rgba(255,255,255,.83); font-size: 10px; line-height: 1.4; }
+#ov .upgrade-card.power { --uc1:#0284c7; --uc2:#6366f1; --ushadow:rgba(37,99,235,.24); }
+#ov .upgrade-card.wave { --uc1:#7c3aed; --uc2:#c026d3; --ushadow:rgba(147,51,234,.23); }
+#ov .upgrade-card.cooldown { --uc1:#0f9f9a; --uc2:#0ea5e9; --ushadow:rgba(13,148,136,.22); }
+#ov .upgrade-card.health { --uc1:#16a34a; --uc2:#0d9488; --ushadow:rgba(22,163,74,.22); }
+#ov .upgrade-card.speed { --uc1:#ea580c; --uc2:#ec4899; --ushadow:rgba(234,88,12,.22); }
+#ov .upgrade-card.homing { --uc1:#4f46e5; --uc2:#0891b2; --ushadow:rgba(79,70,229,.22); }
+#ov .upgrade-footer {
+  margin-top: 16px;
+  color: #8186a8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+@media(max-width:700px) {
+  #ov .upgrade-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  #ov .upgrade-card { min-height: 126px; padding: 12px; border-radius: 16px; }
+  #ov .upgrade-card b { font-size: 14px; }
+  #ov .upgrade-card strong { font-size: 11px; }
+}
+@media(max-width:380px) {
+  #ov.upgrade-screen { padding: 10px 8px; }
+  #ov .upgrade-wrap { padding: 13px 10px; border-radius: 20px; }
+  #ov .upgrade-grid { gap: 7px; }
+  #ov .upgrade-card { min-height: 120px; padding: 10px 9px; }
+  #ov .upgrade-card b { font-size: 13px; }
+  #ov .upgrade-card strong { font-size: 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #ov .upgrade-card { transition: none; }
+}
+</style>
+<script>
+/* 수식 표시 정리: 모든 수식(FS)의 T() 결과에서 곱하기 1 · 1x · 불필요한 괄호를 생략 */
+(function () {
+  if (typeof FS === 'undefined' || typeof prettyFormula !== 'function') return;
+  Object.keys(FS).forEach(k => {
+    const f = FS[k], T = f && f.T;
+    if (typeof T !== 'function' || T.__pf) return;
+    const w = function () { return prettyFormula(T.apply(this, arguments)); };
+    w.__pf = 1;
+    f.T = w;
+  });
+})();
+</script>
+<script>
+/* 조작법 안내 바: 메뉴/올스타전 화면, VAR, 시네마틱처럼 화면 위쪽 글자를 가리는 순간에는 숨김 */
+(function () {
+  const hint = document.querySelector('.hint'), ovEl = document.getElementById('ov');
+  if (!hint || !ovEl) return;
+  setInterval(function () {
+    let hide = false;
+    try {
+      hide = getComputedStyle(ovEl).display !== 'none'
+        || (typeof VAR !== 'undefined' && !!VAR)
+        || (typeof CIN !== 'undefined' && !!CIN)
+        || (typeof CINR !== 'undefined' && !!CINR);
+    } catch (e) {}
+    hint.style.display = hide ? 'none' : '';
+  }, 120);
+})();
+</script>
+<style id="desktop-skill-buttons">
+/* PC: Q/E/R/F/X 스킬 버튼 (모바일과 같은 버튼을 마우스로 클릭) */
+#tc.dk #jz, #tc.dk #az, #tc.dk #jb { display: none !important; }
+#tc.dk .tb { cursor: pointer; }
+#tc.dk .tb:hover { filter: brightness(1.08); }
+#tc.dk { --touch-scale: 1; }
+</style>
+</body></html><script>fdApplyTouch();</script>
